@@ -6,6 +6,8 @@ import org.mossimo.finalprojectsem3final.app.ScreenId;
 import org.mossimo.finalprojectsem3final.model.Game;
 import org.mossimo.finalprojectsem3final.model.Portfolio;
 import org.mossimo.finalprojectsem3final.model.Simulation;
+import org.mossimo.finalprojectsem3final.model.Stock;
+import org.mossimo.finalprojectsem3final.model.Transaction;
 import org.mossimo.finalprojectsem3final.util.Formatters;
 import org.mossimo.finalprojectsem3final.util.StatisticsCalculator;
 
@@ -14,6 +16,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 
+import java.util.Comparator;
 import java.util.List;
 
 public class ResultsController implements SceneManager.ScreenController {
@@ -34,6 +37,8 @@ public class ResultsController implements SceneManager.ScreenController {
 
         showVerdict();
         buildResultsGrid();
+        showMarketComparison();
+        buildHighlights();
 
         seedLabel.setText("Seed " + game.getConfig().getSeed()
                 + "   ·   " + game.getConfig().getDifficulty().getDisplayName());
@@ -118,6 +123,93 @@ public class ResultsController implements SceneManager.ScreenController {
 
         resultsGrid.add(captionLabel, 0, row);
         resultsGrid.add(valueLabel, 1, row);
+    }
+
+    private void showMarketComparison() {
+        double playerReturn = game.getPortfolio().getReturnPercent();
+        double marketReturn = game.getMarket().getMarketIndex();
+        double difference = playerReturn - marketReturn;
+
+        marketComparisonLabel.getStyleClass().removeAll("gain", "loss");
+
+        if (difference > 0) {
+            marketComparisonLabel.getStyleClass().add("gain");
+            marketComparisonLabel.setText(String.format(
+                    "You returned %s against a market that moved %s. "
+                            + "You beat the market by %.2f points.",
+                    Formatters.percent(playerReturn),
+                    Formatters.percent(marketReturn),
+                    difference));
+        } else {
+            marketComparisonLabel.getStyleClass().add("loss");
+            marketComparisonLabel.setText(String.format(
+                    "You returned %s against a market that moved %s. "
+                            + "Buying every company on day one and doing nothing "
+                            + "would have beaten you by %.2f points.",
+                    Formatters.percent(playerReturn),
+                    Formatters.percent(marketReturn),
+                    Math.abs(difference)));
+        }
+    }
+
+    private void buildHighlights() {
+        highlightsBox.getChildren().clear();
+
+        List<Transaction> sales = game.getPortfolio().getTransactions().stream()
+                .filter(transaction -> !transaction.isBuy())
+                .toList();
+
+        if (!sales.isEmpty()) {
+            Transaction best = sales.stream()
+                    .max(Comparator.comparingDouble(Transaction::getRealisedProfit))
+                    .orElseThrow();
+            Transaction worst = sales.stream()
+                    .min(Comparator.comparingDouble(Transaction::getRealisedProfit))
+                    .orElseThrow();
+
+            addHighlight(String.format("Best sale: %d %s on day %d, for %s",
+                    best.getShares(), best.getSymbol(), best.getSimulationDay(),
+                    Formatters.signedMoney(best.getRealisedProfit())),
+                    best.getRealisedProfit() >= 0 ? "gain" : "loss");
+
+            if (worst != best) {
+                addHighlight(String.format("Worst sale: %d %s on day %d, for %s",
+                        worst.getShares(), worst.getSymbol(), worst.getSimulationDay(),
+                        Formatters.signedMoney(worst.getRealisedProfit())),
+                        worst.getRealisedProfit() >= 0 ? "gain" : "loss");
+            }
+        }
+
+        Stock best = game.getMarket().getBestPerformer().orElse(null);
+        if (best != null) {
+            double perfectValue = game.getPortfolio().getStartingCash()
+                    * (best.getCurrentPrice() / best.getStartingPrice());
+
+            addHighlight(String.format(
+                    "With hindsight: all-in on %s on day one would have finished at %s (%s).",
+                    best.getCompanyName(),
+                    Formatters.money(perfectValue),
+                    Formatters.percent(best.getTotalPercentChange())),
+                    "muted-text");
+        }
+
+        Stock worst = game.getMarket().getWorstPerformer().orElse(null);
+        if (worst != null) {
+            addHighlight(String.format("Worst company of the run: %s at %s.",
+                    worst.getCompanyName(),
+                    Formatters.percent(worst.getTotalPercentChange())),
+                    "muted-text");
+        }
+    }
+
+    private void addHighlight(String text, String styleClass) {
+        Label label = new Label(text);
+        label.setWrapText(true);
+        label.getStyleClass().add("body-text");
+        if (styleClass != null) {
+            label.getStyleClass().add(styleClass);
+        }
+        highlightsBox.getChildren().add(label);
     }
 
     @FXML
