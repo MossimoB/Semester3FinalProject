@@ -192,6 +192,9 @@ Each name must match an fx:id in dashboard.fxml exactly, including case
         speedButton.setDisable(true);
         tradePanel.setTradingEnabled(false);
         refresh();
+
+        newsTicker.stop();
+        context.show(ScreenId.RESULTS);
     }
 
     private void stopClock() {
