@@ -1,5 +1,7 @@
 package org.mossimo.finalprojectsem3final.model;
 
+import org.mossimo.finalprojectsem3final.util.EventGenerator;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,6 +19,10 @@ public class Simulation {
     private final List<Double> dailyValueHistory = new ArrayList<>();
 
     private double peakValue;
+
+    private EventGenerator eventGenerator;
+
+    private NewsEvent lastEvent;
 
     public Simulation(Market market, Portfolio portfolio, GameConfig config) {
         this.market = market;
@@ -55,7 +61,13 @@ public class Simulation {
             return false;
         }
 
+        lastEvent = null;
+
         market.tick();
+
+        if (eventGenerator != null) {
+            lastEvent = eventGenerator.maybeGenerate(market, currentDay, currentHour);
+        }
 
         currentHour++;
 
@@ -124,6 +136,18 @@ public class Simulation {
 
     public String getStateLabel() {
         return state.getDisplayName();
+    }
+
+    public void setEventGenerator(EventGenerator eventGenerator) {
+        this.eventGenerator = eventGenerator;
+    }
+
+    public EventGenerator getEventGenerator() {
+        return eventGenerator;
+    }
+
+    public NewsEvent getLastEvent() {
+        return lastEvent;
     }
 
     public Market getMarket() {
