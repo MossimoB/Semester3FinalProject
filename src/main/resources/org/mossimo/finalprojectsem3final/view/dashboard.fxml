@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import org.mossimo.finalprojectsem3final.ui.NewsTicker?>
 <?import org.mossimo.finalprojectsem3final.ui.StatisticsPanel?>
 <?import org.mossimo.finalprojectsem3final.ui.TradePanel?>
 <?import org.mossimo.finalprojectsem3final.ui.SummaryBar?>
@@ -109,6 +110,8 @@
                     <Region VBox.vgrow="ALWAYS"/>
 
                     <TradePanel fx:id="tradePanel"/>
+
+                    <NewsTicker fx:id="newsTicker"/>
                 </VBox>
             </SplitPane>
         </VBox>

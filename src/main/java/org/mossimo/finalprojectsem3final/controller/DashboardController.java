@@ -11,6 +11,7 @@ import org.mossimo.finalprojectsem3final.ui.ClockSpeed;
 import org.mossimo.finalprojectsem3final.ui.MarketTableFactory;
 import org.mossimo.finalprojectsem3final.ui.SimulationClock;
 import org.mossimo.finalprojectsem3final.ui.Dialogs;
+import org.mossimo.finalprojectsem3final.ui.NewsTicker;
 import org.mossimo.finalprojectsem3final.ui.StatisticsPanel;
 import org.mossimo.finalprojectsem3final.ui.TradePanel;
 import org.mossimo.finalprojectsem3final.ui.SummaryBar;
@@ -60,6 +61,8 @@ Each name must match an fx:id in dashboard.fxml exactly, including case
     @FXML private StatisticsPanel statisticsPanel;
 
     @FXML private TradePanel tradePanel;
+
+    @FXML private NewsTicker newsTicker;
 
     private AppContext context;
     private Game game;
@@ -129,6 +132,8 @@ Each name must match an fx:id in dashboard.fxml exactly, including case
         marketIndexLabel.setText("Market index "
                 + Formatters.percent(game.getMarket().getMarketIndex()));
 
+        newsTicker.show(simulation.getLastEvent());
+
         marketTable.refresh();
 
         showSelectedStock(marketTable.getSelectionModel().getSelectedItem());
@@ -192,6 +197,9 @@ Each name must match an fx:id in dashboard.fxml exactly, including case
     private void stopClock() {
         if (clock != null) {
             clock.stop();
+        }
+        if (newsTicker != null) {
+            newsTicker.stop();
         }
     }
 
