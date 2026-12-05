@@ -1,5 +1,6 @@
 package org.mossimo.finalprojectsem3final.model;
 
+import org.mossimo.finalprojectsem3final.util.EventGenerator;
 import org.mossimo.finalprojectsem3final.util.PriceGenerator;
 
 public class Game {
@@ -10,13 +11,16 @@ public class Game {
     private final Portfolio portfolio;
     private final Simulation simulation;
 
+    private final EventGenerator eventGenerator;
+
     private Game(GameConfig config, PriceGenerator priceGenerator, Market market,
-                 Portfolio portfolio, Simulation simulation) {
+                 Portfolio portfolio, Simulation simulation, EventGenerator eventGenerator) {
         this.config = config;
         this.priceGenerator = priceGenerator;
         this.market = market;
         this.portfolio = portfolio;
         this.simulation = simulation;
+        this.eventGenerator = eventGenerator;
     }
 
     public static Game create(GameConfig config) {
@@ -26,7 +30,11 @@ public class Game {
         Portfolio portfolio = new Portfolio(config.getStartingCash());
         Simulation simulation = new Simulation(market, portfolio, config);
 
-        return new Game(config, generator, market, portfolio, simulation);
+        EventGenerator eventGenerator = new EventGenerator(generator);
+        eventGenerator.setEnabled(config.isEventsEnabled());
+        simulation.setEventGenerator(eventGenerator);
+
+        return new Game(config, generator, market, portfolio, simulation, eventGenerator);
     }
 
     public static Game newGame(Difficulty difficulty) {
@@ -45,6 +53,10 @@ public class Game {
         return create(GameConfig.seeded(difficulty, seed, eventsEnabled));
     }
 
+    public static Game seededNoEvents(Difficulty difficulty, long seed) {
+        return create(GameConfig.seeded(difficulty, seed, false));
+    }
+
     public Game restart() {
         return newGame(config.getDifficulty(), config.isEventsEnabled());
     }
@@ -55,6 +67,10 @@ public class Game {
 
     public PriceGenerator getPriceGenerator() {
         return priceGenerator;
+    }
+
+    public EventGenerator getEventGenerator() {
+        return eventGenerator;
     }
 
     public Market getMarket() {
