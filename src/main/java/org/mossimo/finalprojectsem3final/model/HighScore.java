@@ -3,6 +3,9 @@ package org.mossimo.finalprojectsem3final.model;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * the record of one completed game for the highscore table
+ */
 public class HighScore {
 
     private static final DateTimeFormatter STAMP =
