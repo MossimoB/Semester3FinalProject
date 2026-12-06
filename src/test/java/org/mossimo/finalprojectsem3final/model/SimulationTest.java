@@ -12,7 +12,7 @@ class SimulationTest {
     private static final double TOLERANCE = 0.001;
 
     private Game game() {
-        return Game.seeded(Difficulty.NORMAL, 84L);
+        return Game.seededNoEvents(Difficulty.NORMAL, 84L);
     }
 
     private int playToEnd(Simulation simulation) {
@@ -154,7 +154,7 @@ class SimulationTest {
     @Test
     @DisplayName("Reaching the target wins, and beating the market is separate")
     void winning_andBeatingTheMarket_areDifferentQuestions() {
-        Game game = Game.seeded(Difficulty.NORMAL, 84L);
+        Game game = Game.seededNoEvents(Difficulty.NORMAL, 84L);
         Simulation simulation = game.getSimulation();
         Portfolio portfolio = game.getPortfolio();
 
@@ -179,8 +179,8 @@ class SimulationTest {
         assertEquals(50.0, Difficulty.NORMAL.getRequiredGainPercent(), TOLERANCE);
         assertEquals(100.0, Difficulty.HARD.getRequiredGainPercent(), TOLERANCE);
 
-        Game easy = Game.seeded(Difficulty.EASY, 84L);
-        Game hard = Game.seeded(Difficulty.HARD, 84L);
+        Game easy = Game.seededNoEvents(Difficulty.EASY, 84L);
+        Game hard = Game.seededNoEvents(Difficulty.HARD, 84L);
 
         assertEquals(13_000.00, easy.getSimulation().getTargetValue(), TOLERANCE);
         assertEquals(20_000.00, hard.getSimulation().getTargetValue(), TOLERANCE);

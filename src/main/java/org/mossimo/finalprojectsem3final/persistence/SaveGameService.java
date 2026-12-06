@@ -1,0 +1,221 @@
+package org.mossimo.finalprojectsem3final.persistence;
+
+import org.mossimo.finalprojectsem3final.model.Difficulty;
+import org.mossimo.finalprojectsem3final.model.Game;
+import org.mossimo.finalprojectsem3final.model.GameConfig;
+import org.mossimo.finalprojectsem3final.model.Portfolio;
+import org.mossimo.finalprojectsem3final.model.Simulation;
+import org.mossimo.finalprojectsem3final.model.SimulationState;
+import org.mossimo.finalprojectsem3final.model.Transaction;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Map;
+
+public class SaveGameService {
+    public static final int SAVE_FORMAT_VERSION = 1;
+
+    private final Path saveFile;
+
+    public SaveGameService() {
+        this(defaultSaveDirectory().resolve("savegame.json"));
+    }
+
+    public SaveGameService(Path saveFile) {
+        this.saveFile = saveFile;
+    }
+
+    public static Path defaultSaveDirectory() {
+        return Path.of(System.getProperty("user.home"), ".stocksim");
+    }
+
+    public void save(Game game) throws IOException {
+        Files.createDirectories(saveFile.getParent());
+        Files.writeString(saveFile, toJson(game));
+    }
+
+    public String toJson(Game game) {
+        GameConfig config = game.getConfig();
+        Simulation simulation = game.getSimulation();
+        Portfolio portfolio = game.getPortfolio();
+
+        JsonWriter writer = new JsonWriter();
+
+        writer.beginObject()
+                .field("formatVersion", SAVE_FORMAT_VERSION)
+                .field("savedAt", LocalDateTime.now()
+                        .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
+
+                .name("config").beginObject()
+                    .field("difficulty", config.getDifficulty().name())
+                    .field("totalDays", config.getTotalDays())
+                    .field("marketOpenHour", config.getMarketOpenHour())
+                    .field("marketCloseHour", config.getMarketCloseHour())
+                    .field("seed", config.getSeed())
+                    .field("eventsEnabled", config.isEventsEnabled())
+                .endObject()
+
+                .name("simulation").beginObject()
+                    .field("ticksElapsed", simulation.getTicksElapsed())
+                    .field("currentDay", simulation.getCurrentDay())
+                    .field("currentHour", simulation.getCurrentHour())
+                    .field("state", simulation.getState().name())
+                .endObject()
+
+                .name("portfolio").beginObject()
+                    .field("startingCash", portfolio.getStartingCash())
+                    .field("cash", portfolio.getCash())
+                    .name("holdings").beginArray();
+
+        game.getPortfolio().getHoldings().forEach(holding ->
+                writer.beginObject()
+                        .field("symbol", holding.getSymbol())
+                        .field("shares", holding.getShares())
+                        .field("averageCost", holding.getAverageCost())
+                        .endObject());
+
+        writer.endArray()
+                .name("transactions").beginArray();
+
+        for (Transaction transaction : portfolio.getTransactions()) {
+            writer.beginObject()
+                    .field("type", transaction.getType().name())
+                    .field("symbol", transaction.getSymbol())
+                    .field("companyName", transaction.getCompanyName())
+                    .field("shares", transaction.getShares())
+                    .field("pricePerShare", transaction.getPricePerShare())
+                    .field("day", transaction.getSimulationDay())
+                    .field("hour", transaction.getSimulationHour())
+                    .field("realisedProfit", transaction.getRealisedProfit())
+                    .endObject();
+        }
+
+        writer.endArray()
+                .endObject()
+                .endObject();
+
+        return writer.toString();
+    }
+
+    public boolean saveExists() {
+        return Files.isRegularFile(saveFile);
+    }
+
+    public Game load() throws IOException {
+        return fromJson(Files.readString(saveFile));
+    }
+
+    public Game fromJson(String json) {
+        Map<String, Object> root = JsonParser.parseObject(json);
+
+        int version = JsonParser.getInt(root, "formatVersion", 0);
+        if (version > SAVE_FORMAT_VERSION) {
+            throw new IllegalStateException(
+                    "This save was written by a newer version of StockSim (format "
+                            + version + ", this version understands " + SAVE_FORMAT_VERSION + ").");
+        }
+
+        Map<String, Object> configJson = JsonParser.asObject(root.get("config"));
+
+        Difficulty difficulty = parseDifficulty(
+                JsonParser.getString(configJson, "difficulty", "NORMAL"));
+
+        GameConfig config = new GameConfig(
+                difficulty,
+                JsonParser.getInt(configJson, "totalDays", difficulty.getTotalDays()),
+                JsonParser.getInt(configJson, "marketOpenHour", GameConfig.DEFAULT_MARKET_OPEN_HOUR),
+                JsonParser.getInt(configJson, "marketCloseHour", GameConfig.DEFAULT_MARKET_CLOSE_HOUR),
+                JsonParser.getLong(configJson, "seed", 0L),
+                JsonParser.getBoolean(configJson, "eventsEnabled", true));
+
+        Game game = Game.create(config);
+        Simulation simulation = game.getSimulation();
+
+        Map<String, Object> simulationJson = JsonParser.asObject(root.get("simulation"));
+        int ticksElapsed = JsonParser.getInt(simulationJson, "ticksElapsed", 0);
+
+        simulation.start();
+        for (int i = 0; i < ticksElapsed; i++) {
+            simulation.tick();
+        }
+
+        Map<String, Object> portfolioJson = JsonParser.asObject(root.get("portfolio"));
+        Portfolio portfolio = game.getPortfolio();
+
+        portfolio.restoreCash(JsonParser.getDouble(portfolioJson, "cash",
+                config.getStartingCash()));
+
+        for (Object entry : JsonParser.getArray(portfolioJson, "holdings")) {
+            Map<String, Object> holdingJson = JsonParser.asObject(entry);
+
+            String symbol = JsonParser.getString(holdingJson, "symbol", "");
+            int shares = JsonParser.getInt(holdingJson, "shares", 0);
+            double averageCost = JsonParser.getDouble(holdingJson, "averageCost", 0);
+
+            if (shares <= 0) {
+                continue;
+            }
+
+            game.getMarket().findBySymbol(symbol).ifPresent(stock ->
+                    portfolio.restoreHolding(stock, shares, averageCost));
+        }
+
+        for (Object entry : JsonParser.getArray(portfolioJson, "transactions")) {
+            Map<String, Object> transactionJson = JsonParser.asObject(entry);
+
+            Transaction.Type type = "SELL".equals(
+                    JsonParser.getString(transactionJson, "type", "BUY"))
+                    ? Transaction.Type.SELL
+                    : Transaction.Type.BUY;
+
+            portfolio.restoreTransaction(new Transaction(
+                    type,
+                    JsonParser.getString(transactionJson, "symbol", "?"),
+                    JsonParser.getString(transactionJson, "companyName", "?"),
+                    JsonParser.getInt(transactionJson, "shares", 0),
+                    JsonParser.getDouble(transactionJson, "pricePerShare", 0),
+                    JsonParser.getInt(transactionJson, "day", 1),
+                    JsonParser.getInt(transactionJson, "hour", 9),
+                    JsonParser.getDouble(transactionJson, "realisedProfit", 0)));
+        }
+
+        SimulationState state = parseState(
+                JsonParser.getString(simulationJson, "state", "PAUSED"));
+
+        simulation.restoreClock(
+                JsonParser.getInt(simulationJson, "currentDay", simulation.getCurrentDay()),
+                JsonParser.getInt(simulationJson, "currentHour", simulation.getCurrentHour()),
+                state == SimulationState.RUNNING ? SimulationState.PAUSED : state);
+
+        return game;
+    }
+
+    public void delete() throws IOException {
+        Files.deleteIfExists(saveFile);
+    }
+
+    public Path getSaveFile() {
+        return saveFile;
+    }
+
+    private static Difficulty parseDifficulty(String name) {
+        for (Difficulty difficulty : Difficulty.values()) {
+            if (difficulty.name().equals(name)) {
+                return difficulty;
+            }
+        }
+        return Difficulty.NORMAL;
+    }
+
+    private static SimulationState parseState(String name) {
+        for (SimulationState state : SimulationState.values()) {
+            if (state.name().equals(name)) {
+                return state;
+            }
+        }
+        return SimulationState.PAUSED;
+    }
+}

@@ -4,6 +4,8 @@ import org.mossimo.finalprojectsem3final.app.AppContext;
 import org.mossimo.finalprojectsem3final.app.SceneManager;
 import org.mossimo.finalprojectsem3final.app.ScreenId;
 import org.mossimo.finalprojectsem3final.model.Difficulty;
+import org.mossimo.finalprojectsem3final.persistence.SaveGameService;
+import org.mossimo.finalprojectsem3final.ui.Dialogs;
 import org.mossimo.finalprojectsem3final.util.Formatters;
 
 import javafx.application.Platform;
@@ -32,6 +34,8 @@ public class MainMenuController implements SceneManager.ScreenController {
     @FXML private Button aboutButton;
 
     private AppContext context;
+
+    private final SaveGameService saveService = new SaveGameService();
 
     /**
      * Called by JavaFX once the FXML has loaded and the fields above are filled
@@ -71,6 +75,8 @@ public class MainMenuController implements SceneManager.ScreenController {
     public void init(AppContext context) {
         this.context = context;
         difficultyCombo.setValue(context.getSelectedDifficulty());
+
+        loadGameButton.setDisable(!saveService.saveExists());
     }
 
     /**
@@ -116,6 +122,25 @@ public class MainMenuController implements SceneManager.ScreenController {
     // This will load a saved game
     @FXML
     private void onLoadGame() {
+        try {
+            context.setCurrentGame(saveService.load());
+            context.show(ScreenId.DASHBOARD);
+        } catch (java.io.IOException | RuntimeException e) {
+            Dialogs.error(window(), "Could not load your game",
+                    "The saved game could not be read." + System.lineSeparator()
+                            + System.lineSeparator() + e.getMessage()
+                            + System.lineSeparator() + System.lineSeparator()
+                            + "The file is at:" + System.lineSeparator()
+                            + saveService.getSaveFile());
+
+            loadGameButton.setDisable(true);
+        }
+    }
+
+    private javafx.stage.Window window() {
+        return difficultyCombo.getScene() == null
+                ? null
+                : difficultyCombo.getScene().getWindow();
     }
 
     // high score screen

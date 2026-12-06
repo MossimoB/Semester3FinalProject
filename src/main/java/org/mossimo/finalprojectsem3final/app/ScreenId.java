@@ -11,7 +11,9 @@ public enum ScreenId {
      */
     DASHBOARD("dashboard.fxml", "StockSim - Trading"),
 
-    PORTFOLIO("portfolio.fxml", "StockSim - Portfolio");
+    PORTFOLIO("portfolio.fxml", "StockSim - Portfolio"),
+
+    RESULTS("results.fxml", "StockSim - Results");
 
     private static final String VIEW_FOLDER = "/org/mossimo/finalprojectsem3final/view/";
 
