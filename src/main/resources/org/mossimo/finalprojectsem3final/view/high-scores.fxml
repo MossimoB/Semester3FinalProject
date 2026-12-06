@@ -9,7 +9,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.stocksim.controller.HighScoreController"
+            fx:controller="org.mossimo.finalprojectsem3final.controller.HighScoreController"
             styleClass="root-pane">
 
     <top>
