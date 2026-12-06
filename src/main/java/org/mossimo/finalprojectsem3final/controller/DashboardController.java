@@ -7,6 +7,7 @@ import org.mossimo.finalprojectsem3final.model.Game;
 import org.mossimo.finalprojectsem3final.model.Simulation;
 import org.mossimo.finalprojectsem3final.model.Stock;
 import org.mossimo.finalprojectsem3final.model.TradeResult;
+import org.mossimo.finalprojectsem3final.persistence.SaveGameService;
 import org.mossimo.finalprojectsem3final.ui.ClockSpeed;
 import org.mossimo.finalprojectsem3final.ui.MarketTableFactory;
 import org.mossimo.finalprojectsem3final.ui.SimulationClock;
@@ -73,6 +74,8 @@ Each name must match an fx:id in dashboard.fxml exactly, including case
     private final PriceChartBuilder priceChart = new PriceChartBuilder();
     private final ObservableList<Stock> marketRows = FXCollections.observableArrayList();
 
+    private final SaveGameService saveService = new SaveGameService();
+
     /**
      * Runs while the FXML loads
      * The context does not exist yet
@@ -92,8 +95,6 @@ Each name must match an fx:id in dashboard.fxml exactly, including case
 
         tradePanel.setOnBuy(this::buy);
         tradePanel.setOnSell(this::sell);
-
-        saveButton.setDisable(true);
     }
 
 
@@ -304,6 +305,19 @@ Each name must match an fx:id in dashboard.fxml exactly, including case
 
     @FXML
     private void onSave() {
+        clock.pause();
+        playPauseButton.setText(clock.getPlayPauseLabel());
+
+        try {
+            saveService.save(game);
+            tradePanel.showResult(TradeResult.success(null,
+                    "Game saved. You can close StockSim and resume from the main menu."));
+        } catch (java.io.IOException e) {
+            Dialogs.error(dialogOwner(), "Could not save",
+                    "Your game could not be written to disk." + System.lineSeparator()
+                            + System.lineSeparator() + e.getMessage());
+        }
+        refresh();
     }
 
     @FXML
