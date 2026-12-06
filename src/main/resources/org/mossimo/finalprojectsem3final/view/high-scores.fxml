@@ -1,0 +1,48 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.stocksim.controller.HighScoreController"
+            styleClass="root-pane">
+
+    <top>
+        <VBox styleClass="app-header">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <Label text="HIGH SCORES" styleClass="app-brand"/>
+                <Label fx:id="subtitleLabel" text="" styleClass="app-state"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="clearButton" text="Clear table" onAction="#onClear"
+                        styleClass="button-ghost"/>
+                <Button text="Back" onAction="#onBack" styleClass="button-primary"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="16" right="18" bottom="18" left="18"/>
+            </padding>
+
+            <!-- Explains how the table is ordered. Without this, a player who
+                 sees a +10% run above a +30% run assumes it is broken. -->
+            <Label text="Ordered by how far each run beat the market, not by raw return."
+                   styleClass="muted-text"/>
+
+            <TableView fx:id="scoresTable" VBox.vgrow="ALWAYS"/>
+
+            <Label fx:id="explanationLabel" wrapText="true" styleClass="muted-text"
+                   text="Beating the market is the real measure. Making 30% while the market rose 28% is a worse performance than making 10% while it fell 5%."/>
+        </VBox>
+    </center>
+
+</BorderPane>
