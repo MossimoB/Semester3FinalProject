@@ -13,7 +13,11 @@ public enum ScreenId {
 
     PORTFOLIO("portfolio.fxml", "StockSim - Portfolio"),
 
-    RESULTS("results.fxml", "StockSim - Results");
+    RESULTS("results.fxml", "StockSim - Results"),
+
+    HIGH_SCORES("high-scores.fxml", "StockSim - High Scores"),
+
+    SETTINGS("settings.fxml", "StockSim - Settings");
 
     private static final String VIEW_FOLDER = "/org/mossimo/finalprojectsem3final/view/";
 
