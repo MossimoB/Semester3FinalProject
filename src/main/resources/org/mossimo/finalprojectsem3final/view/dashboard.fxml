@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import org.mossimo.finalprojectsem3final.ui.MiniChartPanel?>
 <?import org.mossimo.finalprojectsem3final.ui.NewsTicker?>
 <?import org.mossimo.finalprojectsem3final.ui.StatisticsPanel?>
 <?import org.mossimo.finalprojectsem3final.ui.TradePanel?>
@@ -38,8 +39,7 @@
                 <Button fx:id="speedButton" text="1x" onAction="#onSpeed" prefWidth="56"/>
                 <Button fx:id="portfolioButton" text="Portfolio" onAction="#onPortfolio"/>
                 <Button fx:id="saveButton" text="Save" onAction="#onSave"/>
-                <Button fx:id="menuButton" text="Menu" onAction="#onMenu"
-                        styleClass="button-ghost"/>
+                <Button fx:id="menuButton" text="Menu" onAction="#onMenu" styleClass="button-ghost"/>
             </HBox>
 
             <ProgressBar fx:id="progressBar" progress="0.0" maxWidth="Infinity">
@@ -50,13 +50,10 @@
         </VBox>
     </top>
 
-<!--
-        Center
--->
     <center>
         <VBox>
             <padding>
-                <Insets top="6" right="18" bottom="18" left="18"/>
+                <Insets top="0" right="18" bottom="18" left="18"/>
             </padding>
 
             <SummaryBar fx:id="summaryBar"/>
@@ -64,7 +61,6 @@
             <SplitPane fx:id="splitPane" dividerPositions="0.47" VBox.vgrow="ALWAYS"
                        styleClass="dashboard-split">
 
-                <!-- LEFT: the market  -->
                 <VBox spacing="8">
                     <padding>
                         <Insets top="0" right="10" bottom="0" left="0"/>
@@ -72,13 +68,20 @@
 
                     <Label text="MARKET" styleClass="section-label"/>
 
-                    <TableView fx:id="marketTable" VBox.vgrow="ALWAYS"/>
+                    <TableView fx:id="marketTable" minHeight="238" prefHeight="238"
+                               maxHeight="238"/>
 
                     <Label fx:id="marketIndexLabel" text="" styleClass="muted-text, mono"/>
 
+                    <Label text="ALL COMPANIES" styleClass="section-label">
+                        <VBox.margin>
+                            <Insets top="6"/>
+                        </VBox.margin>
+                    </Label>
+
+                    <MiniChartPanel fx:id="miniCharts" VBox.vgrow="ALWAYS"/>
                 </VBox>
 
-                <!-- RIGHT: the selected company -->
                 <VBox spacing="8">
                     <padding>
                         <Insets top="0" right="0" bottom="0" left="10"/>
@@ -112,8 +115,11 @@
                     <TradePanel fx:id="tradePanel"/>
 
                     <NewsTicker fx:id="newsTicker"/>
+
                 </VBox>
+
             </SplitPane>
         </VBox>
     </center>
+
 </BorderPane>
