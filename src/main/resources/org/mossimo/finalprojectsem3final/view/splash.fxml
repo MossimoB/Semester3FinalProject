@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="root"
+           xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.mossimo.finalprojectsem3final.controller.SplashController"
+           styleClass="root-pane, splash-root">
+
+    <Canvas fx:id="backdrop"/>
+
+    <VBox fx:id="contentBox" alignment="CENTER" spacing="4">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+
+        <Label fx:id="titleLabel" text="StockSim" styleClass="splash-title"/>
+        <Label fx:id="subtitleLabel" text="VIRTUAL TRADING" styleClass="splash-subtitle"/>
+
+        <Region prefHeight="40"/>
+
+        <ProgressBar fx:id="progressBar" progress="0.0" prefWidth="300"/>
+
+        <Region prefHeight="4"/>
+
+        <Label fx:id="statusLabel" text="" styleClass="splash-status"/>
+
+        <Region prefHeight="54"/>
+
+        <Label text="Fictional companies. Virtual money. No real trading."
+               styleClass="splash-footnote"/>
+    </VBox>
+
+</StackPane>
