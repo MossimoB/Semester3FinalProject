@@ -60,8 +60,8 @@ public class MainMenuController implements SceneManager.ScreenController {
         // A dead button tells teammates the feature is coming; a missing one
         // makes them think the application is unfinished
         loadGameButton.setDisable(true);
-        highScoresButton.setDisable(true);
-        settingsButton.setDisable(true);
+        highScoresButton.setDisable(false);
+        settingsButton.setDisable(false);
         aboutButton.setDisable(true);
     }
 
@@ -145,12 +145,12 @@ public class MainMenuController implements SceneManager.ScreenController {
 
     // high score screen
     @FXML
-    private void onHighScores() {
+    private void onHighScores() { context.show(ScreenId.HIGH_SCORES);
     }
 
     // settings screen
     @FXML
-    private void onSettings() {
+    private void onSettings() { context.show(ScreenId.SETTINGS);
     }
 
     // about screen
