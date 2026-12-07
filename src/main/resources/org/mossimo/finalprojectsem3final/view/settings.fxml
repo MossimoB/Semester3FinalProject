@@ -1,0 +1,86 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.stocksim.controller.SettingsController"
+            styleClass="root-pane">
+
+    <top>
+        <VBox styleClass="app-header">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <Label text="SETTINGS" styleClass="app-brand"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Back" onAction="#onBack" styleClass="button-primary"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox alignment="TOP_CENTER">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <VBox spacing="16" maxWidth="560" styleClass="panel">
+
+                <!-- ===== DIFFICULTY ===== -->
+                <VBox spacing="6">
+                    <Label text="DIFFICULTY" styleClass="section-label"/>
+                    <ComboBox fx:id="difficultyCombo" maxWidth="Infinity"/>
+                    <Label fx:id="difficultyDescription" styleClass="muted-text"
+                           wrapText="true" minHeight="40"/>
+                    <Label fx:id="difficultyTargets" styleClass="mono, muted-text"/>
+                </VBox>
+
+                <Separator/>
+
+                <!-- ===== CLOCK SPEED ===== -->
+                <VBox spacing="6">
+                    <Label text="STARTING CLOCK SPEED" styleClass="section-label"/>
+                    <ComboBox fx:id="speedCombo" maxWidth="Infinity"/>
+                    <Label text="How fast a new game starts. You can still change it while playing."
+                           styleClass="muted-text" wrapText="true"/>
+                </VBox>
+
+                <Separator/>
+
+                <!-- ===== EVENTS ===== -->
+                <VBox spacing="6">
+                    <Label text="NEWS EVENTS" styleClass="section-label"/>
+                    <CheckBox fx:id="eventsCheckBox" text="Random news events can move prices"/>
+                    <Label text="Turning these off makes the market a pure random walk. Prices still move, but nothing ever happens for a reason."
+                           styleClass="muted-text" wrapText="true"/>
+                </VBox>
+
+                <Separator/>
+
+                <!-- ===== SAVED DATA ===== -->
+                <VBox spacing="8">
+                    <Label text="SAVED DATA" styleClass="section-label"/>
+                    <Label fx:id="saveStatusLabel" styleClass="muted-text" wrapText="true"/>
+
+                    <HBox spacing="8">
+                        <Button fx:id="deleteSaveButton" text="Delete saved game"
+                                onAction="#onDeleteSave"/>
+                        <Button fx:id="clearScoresButton" text="Clear high scores"
+                                onAction="#onClearScores"/>
+                    </HBox>
+
+                    <Label fx:id="saveLocationLabel" styleClass="mono, muted-text" wrapText="true"/>
+                </VBox>
+
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>
