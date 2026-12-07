@@ -4,10 +4,13 @@ import org.mossimo.finalprojectsem3final.app.AppContext;
 import org.mossimo.finalprojectsem3final.app.SceneManager;
 import org.mossimo.finalprojectsem3final.app.ScreenId;
 import org.mossimo.finalprojectsem3final.model.Game;
+import org.mossimo.finalprojectsem3final.model.HighScore;
 import org.mossimo.finalprojectsem3final.model.Portfolio;
 import org.mossimo.finalprojectsem3final.model.Simulation;
 import org.mossimo.finalprojectsem3final.model.Stock;
 import org.mossimo.finalprojectsem3final.model.Transaction;
+import org.mossimo.finalprojectsem3final.persistence.HighScoreService;
+import org.mossimo.finalprojectsem3final.persistence.SaveGameService;
 import org.mossimo.finalprojectsem3final.util.Formatters;
 import org.mossimo.finalprojectsem3final.util.StatisticsCalculator;
 
@@ -30,6 +33,9 @@ public class ResultsController implements SceneManager.ScreenController {
     private AppContext context;
     private Game game;
 
+    private final HighScoreService scoreService = new HighScoreService();
+    private final SaveGameService saveService = new SaveGameService();
+
     @Override
     public void init(AppContext context) {
         this.context = context;
@@ -42,6 +48,26 @@ public class ResultsController implements SceneManager.ScreenController {
 
         seedLabel.setText("Seed " + game.getConfig().getSeed()
                 + "   ·   " + game.getConfig().getDifficulty().getDisplayName());
+
+        recordScore();
+    }
+
+    private void recordScore() {
+        int position = scoreService.record(HighScore.from(game));
+
+        if (position == 1) {
+            addHighlight("New personal best. This is your top run.", "gain");
+        } else if (position > 0) {
+            addHighlight("Recorded at position " + position
+                    + " in the high score table.", "muted-text");
+        }
+
+        try {
+            saveService.delete();
+        } catch (java.io.IOException e) {
+            // Not worth interrupting the player over. The file will simply be
+            // overwritten by the next game they save.
+        }
     }
 
     private void showVerdict() {
@@ -224,7 +250,7 @@ public class ResultsController implements SceneManager.ScreenController {
     }
 
     @FXML
-    private void onHighScores() {
+    private void onHighScores() { context.show(ScreenId.HIGH_SCORES);
     }
 
     @FXML
