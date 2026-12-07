@@ -1,14 +1,10 @@
 package org.mossimo.finalprojectsem3final.app;
 
 public enum ScreenId {
-    /**
-     * The first thing the player sees
-     */
+    SPLASH("splash.fxml", "StockSim"),
+
     MAIN_MENU("main-menu.fxml", "StockSim"),
 
-    /**
-     * The main playing screen
-     */
     DASHBOARD("dashboard.fxml", "StockSim - Trading"),
 
     PORTFOLIO("portfolio.fxml", "StockSim - Portfolio"),
@@ -17,7 +13,9 @@ public enum ScreenId {
 
     HIGH_SCORES("high-scores.fxml", "StockSim - High Scores"),
 
-    SETTINGS("settings.fxml", "StockSim - Settings");
+    SETTINGS("settings.fxml", "StockSim - Settings"),
+
+    ABOUT("about.fxml", "StockSim - About");
 
     private static final String VIEW_FOLDER = "/org/mossimo/finalprojectsem3final/view/";
 
@@ -29,9 +27,6 @@ public enum ScreenId {
         this.windowTitle = windowTitle;
     }
 
-    /**
-     * The full classpath path, e.g. {/com/stocksim/view/dashboard.fxml}
-     */
     public String getResourcePath() {
         return VIEW_FOLDER + fileName;
     }
