@@ -19,6 +19,7 @@
 
     <center>
         <ScrollPane fitToWidth="true" styleClass="results-scroll">
+
             <VBox alignment="CENTER" spacing="10">
                 <padding>
                     <Insets top="34" right="40" bottom="34" left="40"/>
@@ -71,4 +72,5 @@
             </VBox>
         </ScrollPane>
     </center>
+
 </BorderPane>

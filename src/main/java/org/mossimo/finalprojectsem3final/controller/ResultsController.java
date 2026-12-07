@@ -3,6 +3,7 @@ package org.mossimo.finalprojectsem3final.controller;
 import org.mossimo.finalprojectsem3final.app.AppContext;
 import org.mossimo.finalprojectsem3final.app.SceneManager;
 import org.mossimo.finalprojectsem3final.app.ScreenId;
+import org.mossimo.finalprojectsem3final.model.Achievement;
 import org.mossimo.finalprojectsem3final.model.Game;
 import org.mossimo.finalprojectsem3final.model.HighScore;
 import org.mossimo.finalprojectsem3final.model.Portfolio;
@@ -11,6 +12,8 @@ import org.mossimo.finalprojectsem3final.model.Stock;
 import org.mossimo.finalprojectsem3final.model.Transaction;
 import org.mossimo.finalprojectsem3final.persistence.HighScoreService;
 import org.mossimo.finalprojectsem3final.persistence.SaveGameService;
+import org.mossimo.finalprojectsem3final.ui.chart.PortfolioChartBuilder;
+import org.mossimo.finalprojectsem3final.util.AchievementChecker;
 import org.mossimo.finalprojectsem3final.util.Formatters;
 import org.mossimo.finalprojectsem3final.util.StatisticsCalculator;
 
@@ -21,6 +24,7 @@ import javafx.scene.layout.VBox;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 
 public class ResultsController implements SceneManager.ScreenController {
     @FXML private Label verdictLabel;
@@ -30,11 +34,16 @@ public class ResultsController implements SceneManager.ScreenController {
     @FXML private VBox highlightsBox;
     @FXML private Label seedLabel;
 
+    @FXML private javafx.scene.layout.StackPane chartContainer;
+    @FXML private javafx.scene.layout.FlowPane achievementsPane;
+
     private AppContext context;
     private Game game;
 
     private final HighScoreService scoreService = new HighScoreService();
     private final SaveGameService saveService = new SaveGameService();
+
+    private final PortfolioChartBuilder portfolioChart = new PortfolioChartBuilder();
 
     @Override
     public void init(AppContext context) {
@@ -50,6 +59,44 @@ public class ResultsController implements SceneManager.ScreenController {
                 + "   ·   " + game.getConfig().getDifficulty().getDisplayName());
 
         recordScore();
+
+        chartContainer.getChildren().add(portfolioChart.getChart());
+        portfolioChart.show(game.getSimulation());
+        showAchievements();
+    }
+
+    private void showAchievements() {
+        achievementsPane.getChildren().clear();
+
+        Set<Achievement> earned = AchievementChecker.check(game);
+
+        if (earned.isEmpty()) {
+            Label none = new Label("No achievements this run. Try holding four "
+                    + "companies at once, or buying one while it is down 20%.");
+            none.getStyleClass().add("muted-text");
+            none.setWrapText(true);
+            achievementsPane.getChildren().add(none);
+            return;
+        }
+
+        for (Achievement achievement : earned) {
+            Label name = new Label(achievement.getDisplayName());
+            name.getStyleClass().add("achievement-name");
+
+            Label description = new Label(achievement.getDescription());
+            description.getStyleClass().add("muted-text");
+            description.setWrapText(true);
+            description.setMaxWidth(250);
+
+            VBox badge = new VBox(2, name, description);
+            badge.getStyleClass().addAll("achievement", "achievement-earned");
+
+            if (achievement.isUnflattering()) {
+                badge.setStyle("-fx-border-color: -ink-loss;");
+            }
+
+            achievementsPane.getChildren().add(badge);
+        }
     }
 
     private void recordScore() {
@@ -65,8 +112,6 @@ public class ResultsController implements SceneManager.ScreenController {
         try {
             saveService.delete();
         } catch (java.io.IOException e) {
-            // Not worth interrupting the player over. The file will simply be
-            // overwritten by the next game they save.
         }
     }
 
@@ -250,7 +295,8 @@ public class ResultsController implements SceneManager.ScreenController {
     }
 
     @FXML
-    private void onHighScores() { context.show(ScreenId.HIGH_SCORES);
+    private void onHighScores() {
+        context.show(ScreenId.HIGH_SCORES);
     }
 
     @FXML
