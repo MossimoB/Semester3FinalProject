@@ -39,9 +39,7 @@ public class SettingsController implements SceneManager.ScreenController{
     private final SaveGameService saveService = new SaveGameService();
     private final HighScoreService scoreService = new HighScoreService();
 
-    /* =========================================================================
-     * SETUP
-     * ====================================================================== */
+    //SETUP
 
     @FXML
     private void initialize() {
@@ -109,9 +107,7 @@ public class SettingsController implements SceneManager.ScreenController{
         saveLocationLabel.setText(SaveGameService.defaultSaveDirectory().toString());
     }
 
-    /* =========================================================================
-     * ACTIONS
-     * ====================================================================== */
+    //ACTIONS
 
     /** Both destructive actions confirm first. See the note in Dialogs. */
     @FXML

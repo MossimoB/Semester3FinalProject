@@ -27,9 +27,7 @@ public class HighScoreService {
         this.scoresFile = scoresFile;
     }
 
-    /* =========================================================================
-     * READING
-     * ====================================================================== */
+    //READING
 
     /**
      * Every recorded score, best first.
@@ -73,9 +71,7 @@ public class HighScoreService {
         return scores;
     }
 
-    /* =========================================================================
-     * WRITING
-     * ====================================================================== */
+    //WRITING
 
     /**
      * Adds a score and writes the table back.
@@ -147,17 +143,10 @@ public class HighScoreService {
         return scoresFile;
     }
 
-    /* =========================================================================
-     * SORTING
-     * ====================================================================== */
+    //SORTING
 
     /**
      * Orders the table: wins first, then by how far the market was beaten.
-     *
-     * <p>Sorting by raw return would be wrong. Making 30% in a market that rose
-     * 28% is a worse performance than making 10% in a market that fell 5%, and
-     * raw return ranks them backwards. {@link HighScore#getAlpha()} is the
-     * number that measures the player rather than the market.</p>
      */
     private static void sort(List<HighScore> scores) {
         scores.sort(Comparator

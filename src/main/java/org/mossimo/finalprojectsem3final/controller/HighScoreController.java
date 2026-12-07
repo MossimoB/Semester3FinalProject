@@ -61,9 +61,7 @@ public class HighScoreController implements SceneManager.ScreenController {
         clearButton.setDisable(scores.isEmpty());
     }
 
-    /* =========================================================================
-     * COLUMNS
-     * ====================================================================== */
+    //COLUMNS
 
     private void buildColumns() {
         scoresTable.getColumns().clear();
@@ -171,15 +169,10 @@ public class HighScoreController implements SceneManager.ScreenController {
         return column;
     }
 
-    /* =========================================================================
-     * ACTIONS
-     * ====================================================================== */
+    //ACTIONS
 
     /**
      * Wipes the table.
-     *
-     * <p>Confirmed first, because it is destructive and cannot be undone. This
-     * is the "the player must decide something" case from {@link Dialogs}.</p>
      */
     @FXML
     private void onClear() {
@@ -197,12 +190,6 @@ public class HighScoreController implements SceneManager.ScreenController {
 
     /**
      * Goes back to whichever screen the player arrived from.
-     *
-     * <p>This screen is reachable from both the main menu and the results
-     * screen. A hard-coded destination strands whoever came the other way, and
-     * guessing from {@code hasGame()} gets it wrong for a player who finished a
-     * game and then went to the menu. SceneManager remembers one step of
-     * history, which is all this application needs.</p>
      */
     @FXML
     private void onBack() {

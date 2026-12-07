@@ -57,11 +57,6 @@ public class HighScore {
 
     /**
      * How far the player beat the market by, in percentage points.
-     *
-     * <p>This, not the raw return, is the number that measures skill. Making 30%
-     * in a market that rose 28% is a worse performance than making 10% in a
-     * market that fell 5%, and sorting by raw return would rank them the wrong
-     * way round.</p>
      */
     public double getAlpha() {
         return returnPercent - marketReturnPercent;
