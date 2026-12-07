@@ -116,6 +116,7 @@ public class MainMenuController implements SceneManager.ScreenController {
     // This will open the dashboard
     @FXML
     private void onNewGame() {
+        context.startNewGame();
         context.show(ScreenId.DASHBOARD);
     }
 
