@@ -54,6 +54,14 @@
                     <target>8</target>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+                <configuration>
+                    <forkCount>0</forkCount>
+                </configuration>
+            </plugin>
             <!-- runs the demos we will use -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -70,7 +78,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                org.mossimo.finalprojectsem3final/org.mossimo.finalprojectsem3final.HelloApplication
+                                org.mossimo.finalprojectsem3final/org.mossimo.finalprojectsem3final.Main
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
