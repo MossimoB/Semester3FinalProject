@@ -1,0 +1,40 @@
+.root {
+    -ink-bg:        #f6f8fa;
+    -ink-panel:     #ffffff;
+    -ink-row:       #f0f3f6;
+    -ink-raised:    #eaeef2;
+
+    -ink-border:    #d0d7de;
+
+    -ink-text:      #1f2328;
+    -ink-muted:     #59636e;
+
+    -ink-gain:      #1a7f37;
+    -ink-loss:      #cf222e;
+    -ink-accent:    #0969da;
+    -ink-warning:   #9a6700;
+}
+
+.progress-bar > .track {
+    -fx-background-color: #d8dee4;
+}
+
+.mini-chart:hover {
+    -fx-border-color: #afb8c1;
+}
+
+.mini-chart-selected {
+    -fx-background-color: #eaf2fc;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #e6ebf1;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #0969da33;
+}
+
+.default-color1.chart-series-line {
+    -fx-stroke: -ink-warning;
+}
