@@ -5,8 +5,18 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * A small hand-written JSON reader, so the project needs no external library
+ *
+ * Objects become {@code LinkedHashMap}s, arrays become {@code List}s, every
+ * number becomes a {@code Double}, and true, false and null map to their Java
+ * equivalents. The static getters at the bottom read a field with a fallback
+ * value so an old or damaged save file never crashes the game
+ */
 public class JsonParser {
+    /** Thrown when the text is not valid JSON. The message says where it went wrong */
     public static class JsonException extends RuntimeException {
+        /** @param message what was wrong and at which position */
         public JsonException(String message) {
             super(message);
         }
@@ -20,6 +30,13 @@ public class JsonParser {
         this.text = text;
     }
 
+    /**
+     * Parses a complete JSON document
+     *
+     * @param json the text to read
+     * @return a Map, List, String, Double, Boolean or null
+     * @throws JsonException if the text is empty, malformed or has extra text at the end
+     */
     public static Object parse(String json) {
         if (json == null || json.isBlank()) {
             throw new JsonException("Empty JSON document.");
@@ -36,6 +53,13 @@ public class JsonParser {
         return result;
     }
 
+    /**
+     * Parses a document that must be a JSON object
+     *
+     * @param json the text to read
+     * @return the object's fields in file order
+     * @throws JsonException if the document is not an object
+     */
     @SuppressWarnings("unchecked")
     public static Map<String, Object> parseObject(String json) {
         Object result = parse(json);
@@ -240,37 +264,76 @@ public class JsonParser {
         }
     }
 
+    /**
+     * @param object   a parsed JSON object
+     * @param key      the field to read
+     * @param fallback returned if the field is missing or not a string
+     * @return the field's value or the fallback
+     */
     public static String getString(Map<String, Object> object, String key, String fallback) {
         Object value = object.get(key);
         return (value instanceof String string) ? string : fallback;
     }
 
+    /**
+     * @param object   a parsed JSON object
+     * @param key      the field to read
+     * @param fallback returned if the field is missing or not a number
+     * @return the field's value or the fallback
+     */
     public static double getDouble(Map<String, Object> object, String key, double fallback) {
         Object value = object.get(key);
         return (value instanceof Double number) ? number : fallback;
     }
 
+    /**
+     * @param object   a parsed JSON object
+     * @param key      the field to read
+     * @param fallback returned if the field is missing or not a number
+     * @return the field's value, truncated to an int, or the fallback
+     */
     public static int getInt(Map<String, Object> object, String key, int fallback) {
         Object value = object.get(key);
         return (value instanceof Double number) ? (int) (double) number : fallback;
     }
 
+    /**
+     * @param object   a parsed JSON object
+     * @param key      the field to read
+     * @param fallback returned if the field is missing or not a number
+     * @return the field's value, truncated to a long, or the fallback
+     */
     public static long getLong(Map<String, Object> object, String key, long fallback) {
         Object value = object.get(key);
         return (value instanceof Double number) ? (long) (double) number : fallback;
     }
 
+    /**
+     * @param object   a parsed JSON object
+     * @param key      the field to read
+     * @param fallback returned if the field is missing or not a boolean
+     * @return the field's value or the fallback
+     */
     public static boolean getBoolean(Map<String, Object> object, String key, boolean fallback) {
         Object value = object.get(key);
         return (value instanceof Boolean flag) ? flag : fallback;
     }
 
+    /**
+     * @param object a parsed JSON object
+     * @param key    the field to read
+     * @return the array, or an empty list if the field is missing or not an array
+     */
     @SuppressWarnings("unchecked")
     public static List<Object> getArray(Map<String, Object> object, String key) {
         Object value = object.get(key);
         return (value instanceof List) ? (List<Object>) value : List.of();
     }
 
+    /**
+     * @param value a parsed JSON value
+     * @return the value as an object, or an empty map if it is not one
+     */
     @SuppressWarnings("unchecked")
     public static Map<String, Object> asObject(Object value) {
         return (value instanceof Map) ? (Map<String, Object>) value : Map.of();

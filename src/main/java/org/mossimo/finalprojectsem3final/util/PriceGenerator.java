@@ -38,6 +38,7 @@ public class PriceGenerator {
      */
     private final Random random;
 
+    /** Creates a generator with an unpredictable seed */
     public PriceGenerator() {
         this.random = new Random();
     }
@@ -147,6 +148,7 @@ public class PriceGenerator {
                 Math.min(MAX_CHANGE_PER_TICK, fractionalChange));
     }
 
+    /** @return the underlying random source, shared with the event generator */
     public Random getRandom() {
         return random;
     }

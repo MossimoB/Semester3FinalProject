@@ -4,6 +4,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * The statistics shown in the game, written as plain static methods over lists
+ * of numbers so they can be tested without any interface
+ *
+ * The single-number methods return 0 for a null or empty list instead of throwing
+ */
 public final class StatisticsCalculator {
 
     private StatisticsCalculator() {
@@ -108,6 +114,10 @@ public final class StatisticsCalculator {
     /*
             extremes
      */
+    /**
+     * @param values the data
+     * @return the smallest value
+     */
     public static double min(List<Double> values) {
         if (values == null || values.isEmpty()) {
             return 0;
@@ -115,6 +125,10 @@ public final class StatisticsCalculator {
         return values.stream().mapToDouble(Double::doubleValue).min().orElse(0);
     }
 
+    /**
+     * @param values the data
+     * @return the largest value
+     */
     public static double max(List<Double> values) {
         if (values == null || values.isEmpty()) {
             return 0;
