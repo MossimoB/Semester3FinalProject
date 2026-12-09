@@ -60,6 +60,11 @@
                         maxWidth="Infinity"
                         styleClass="button-primary"/>
 
+                <Button fx:id="dailyButton"
+                        text="Daily Challenge"
+                        onAction="#onDailyChallenge"
+                        maxWidth="Infinity"/>
+
                 <Button fx:id="loadGameButton"
                         text="Load Game"
                         onAction="#onLoadGame"

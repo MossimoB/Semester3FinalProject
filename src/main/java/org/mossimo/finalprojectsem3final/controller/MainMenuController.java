@@ -6,6 +6,7 @@ import org.mossimo.finalprojectsem3final.app.ScreenId;
 import org.mossimo.finalprojectsem3final.model.Difficulty;
 import org.mossimo.finalprojectsem3final.persistence.SaveGameService;
 import org.mossimo.finalprojectsem3final.ui.Dialogs;
+import org.mossimo.finalprojectsem3final.util.DailySeed;
 import org.mossimo.finalprojectsem3final.util.Formatters;
 
 import javafx.application.Platform;
@@ -28,6 +29,7 @@ public class MainMenuController implements SceneManager.ScreenController {
     @FXML private Label difficultyTargets;
 
     @FXML private Button newGameButton;
+    @FXML private Button dailyButton;
     @FXML private Button loadGameButton;
     @FXML private Button highScoresButton;
     @FXML private Button settingsButton;
@@ -117,6 +119,12 @@ public class MainMenuController implements SceneManager.ScreenController {
     @FXML
     private void onNewGame() {
         context.startNewGame();
+        context.show(ScreenId.DASHBOARD);
+    }
+
+    @FXML
+    private void onDailyChallenge() {
+        context.startSeededGame(DailySeed.today());
         context.show(ScreenId.DASHBOARD);
     }
 
