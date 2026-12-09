@@ -188,6 +188,12 @@ or lost; purchases show a dash because buying realises nothing.
   can still evaporate.
 - **Realised** — profit locked in by selling. Never changes again.
 
+### Exporting your trades
+
+Press **Export CSV** at the top of the portfolio screen to save every trade as
+a spreadsheet file. The columns are Day, Hour, Type, Symbol, Shares, Price and
+Total, with prices written using a dot.
+
 ---
 
 ## The results screen
