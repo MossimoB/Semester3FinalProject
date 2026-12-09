@@ -106,4 +106,19 @@ class OrderBookTest {
         assertTrue(second.isEmpty());
         assertEquals(5, portfolio.getSharesOwned("NVT"));
     }
+
+    @Test
+    @DisplayName("A simulation tick runs the order book")
+    void simulationTick_processesOrders() {
+        Game game = Game.seededNoEvents(Difficulty.values()[0], 7L);
+        Stock first = game.getMarket().getStocks().get(0);
+        game.getSimulation().getOrderBook().add(
+                new PendingOrder(first.getSymbol(), PendingOrder.Type.LIMIT_BUY, 1_000_000.00, 1));
+        game.getSimulation().start();
+
+        game.getSimulation().tick();
+
+        assertEquals(1, game.getPortfolio().getSharesOwned(first.getSymbol()));
+        assertEquals(0, game.getSimulation().getOrderBook().size());
+    }
 }

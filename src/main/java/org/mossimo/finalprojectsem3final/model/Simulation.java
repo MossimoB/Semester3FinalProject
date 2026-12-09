@@ -24,6 +24,8 @@ public class Simulation {
 
     private NewsEvent lastEvent;
 
+    private final OrderBook orderBook = new OrderBook();
+
     public Simulation(Market market, Portfolio portfolio, GameConfig config) {
         this.market = market;
         this.portfolio = portfolio;
@@ -64,6 +66,8 @@ public class Simulation {
         lastEvent = null;
 
         market.tick();
+
+        orderBook.process(market, portfolio, currentDay, currentHour);
 
         if (eventGenerator != null) {
             lastEvent = eventGenerator.maybeGenerate(market, currentDay, currentHour);
@@ -144,6 +148,10 @@ public class Simulation {
 
     public EventGenerator getEventGenerator() {
         return eventGenerator;
+    }
+
+    public OrderBook getOrderBook() {
+        return orderBook;
     }
 
     public NewsEvent getLastEvent() {
