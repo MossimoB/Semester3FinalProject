@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * Rolls for random news once per simulated hour
  *
- * There is a 6% chance of news each hour. When news happens, one time in five
+ * <p>There is a 6% chance of news each hour. When news happens, one time in five
  * it hits the whole market and otherwise it hits one random company. It shares
  * the price generator's random source, so a seeded game replays the same news
  */
@@ -26,7 +26,11 @@ public class EventGenerator {
 
     private boolean enabled = true;
 
-    /** @param priceGenerator the seeded random source, also used to apply the price shock */
+    /**
+     * Creates a generator with news turned on
+     *
+     * @param priceGenerator the seeded random source, also used to apply the price shock
+     */
     public EventGenerator(PriceGenerator priceGenerator) {
         this.priceGenerator = priceGenerator;
     }
@@ -82,32 +86,36 @@ public class EventGenerator {
         return NewsEvent.forMarket(type, percent, day, hour);
     }
 
-    /** @return every event so far, oldest first, as a read-only copy */
+    /** {@return every event so far, oldest first, as a read-only copy} */
     public List<NewsEvent> getHistory() {
         return List.copyOf(history);
     }
 
-    /** @return the most recent event, or null if none has happened */
+    /** {@return the most recent event, or null if none has happened} */
     public NewsEvent getLatest() {
         return history.isEmpty() ? null : history.get(history.size() - 1);
     }
 
-    /** @return how many events have happened */
+    /** {@return how many events have happened} */
     public int getEventCount() {
         return history.size();
     }
 
-    /** @return true if news can happen */
+    /** {@return true if news can happen} */
     public boolean isEnabled() {
         return enabled;
     }
 
-    /** @param enabled false to turn news off, used by tests and the settings screen */
+    /**
+     * Turns news on or off
+     *
+     * @param enabled false to turn news off, used by tests and the settings screen
+     */
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
     }
 
-    /** @return the probability of news in any one hour */
+    /** {@return the probability of news in any one hour} */
     public static double getEventChancePerTick() {
         return EVENT_CHANCE_PER_TICK;
     }

@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * A small hand-written JSON reader, so the project needs no external library
  *
- * Objects become {@code LinkedHashMap}s, arrays become {@code List}s, every
+ * <p>Objects become {@code LinkedHashMap}s, arrays become {@code List}s, every
  * number becomes a {@code Double}, and true, false and null map to their Java
  * equivalents. The static getters at the bottom read a field with a fallback
  * value so an old or damaged save file never crashes the game
@@ -16,7 +16,11 @@ import java.util.Map;
 public class JsonParser {
     /** Thrown when the text is not valid JSON. The message says where it went wrong */
     public static class JsonException extends RuntimeException {
-        /** @param message what was wrong and at which position */
+        /**
+         * Creates the exception
+         *
+         * @param message what was wrong and at which position
+         */
         public JsonException(String message) {
             super(message);
         }
@@ -265,6 +269,8 @@ public class JsonParser {
     }
 
     /**
+      * Reads a text field
+      *
      * @param object   a parsed JSON object
      * @param key      the field to read
      * @param fallback returned if the field is missing or not a string
@@ -276,6 +282,8 @@ public class JsonParser {
     }
 
     /**
+      * Reads a number field
+      *
      * @param object   a parsed JSON object
      * @param key      the field to read
      * @param fallback returned if the field is missing or not a number
@@ -287,6 +295,8 @@ public class JsonParser {
     }
 
     /**
+      * Reads a number field as an int
+      *
      * @param object   a parsed JSON object
      * @param key      the field to read
      * @param fallback returned if the field is missing or not a number
@@ -298,6 +308,8 @@ public class JsonParser {
     }
 
     /**
+      * Reads a number field as a long
+      *
      * @param object   a parsed JSON object
      * @param key      the field to read
      * @param fallback returned if the field is missing or not a number
@@ -309,6 +321,8 @@ public class JsonParser {
     }
 
     /**
+      * Reads a true or false field
+      *
      * @param object   a parsed JSON object
      * @param key      the field to read
      * @param fallback returned if the field is missing or not a boolean
@@ -320,6 +334,8 @@ public class JsonParser {
     }
 
     /**
+      * Reads an array field
+      *
      * @param object a parsed JSON object
      * @param key    the field to read
      * @return the array, or an empty list if the field is missing or not an array
@@ -331,6 +347,8 @@ public class JsonParser {
     }
 
     /**
+      * Treats a parsed value as an object
+      *
      * @param value a parsed JSON value
      * @return the value as an object, or an empty map if it is not one
      */

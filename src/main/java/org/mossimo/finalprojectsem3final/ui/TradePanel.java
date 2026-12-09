@@ -172,7 +172,7 @@ public class TradePanel extends VBox {
     /**
      * Shows the outcome of a trade in the inline message label
      *
-     * Green for a completed trade, red for a rejected one. Not a dialog: see
+     * <p>Green for a completed trade, red for a rejected one. Not a dialog: see
      * the note at the top of Dialogs
      */
     public void showResult(TradeResult result) {
@@ -203,12 +203,20 @@ public class TradePanel extends VBox {
         return value == null ? 0 : value;
     }
 
-    /** @param onBuy called with the quantity when Buy is pressed */
+    /**
+     * Sets what the Buy button does
+     *
+     * @param onBuy called with the quantity when Buy is pressed
+     */
     public void setOnBuy(IntConsumer onBuy) {
         this.onBuy = (onBuy == null) ? quantity -> { } : onBuy;
     }
 
-    /** @param onSell called with the quantity when Sell is pressed */
+    /**
+     * Sets what the Sell button does
+     *
+     * @param onSell called with the quantity when Sell is pressed
+     */
     public void setOnSell(IntConsumer onSell) {
         this.onSell = (onSell == null) ? quantity -> { } : onSell;
     }

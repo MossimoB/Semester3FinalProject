@@ -3,7 +3,7 @@ package org.mossimo.finalprojectsem3final.util;
 /**
  * Number and text formatting shared by every screen.
  *
- * No JavaFX imports, so this stays testable and could be reused by the
+ * <p>No JavaFX imports, so this stays testable and could be reused by the
  * console demos (later)
  */
 public class Formatters {
@@ -17,10 +17,10 @@ public class Formatters {
     /**
      * Dollars with a thousands separator and two decimals
      *
-     * 1234.5   →  "$1,234.50"
+     * <p>1234.5   →  "$1,234.50"
      * -1234.5  →  "-$1,234.50"
      *
-     * The minus sign goes before the dollar sign, not after it
+     * <p>The minus sign goes before the dollar sign, not after it
      */
     public static String money(double amount) {
         String sign = amount < 0 ? "-" : "";
@@ -30,7 +30,7 @@ public class Formatters {
     /**
      * Money with an explicit + or - sign, for profit and loss columns
      *
-     * 400.0   →  "+$400.00"
+     * <p>400.0   →  "+$400.00"
      * -30.0   →  "-$30.00"
      */
     public static String signedMoney(double amount) {
@@ -41,7 +41,7 @@ public class Formatters {
     /**
      * Money rounded to whole dollars (used where space is tight)
      *
-     * 15000.0  →  "$15,000"
+     * <p>15000.0  →  "$15,000"
      */
     public static String wholeMoney(double amount) {
         String sign = amount < 0 ? "-" : "";
@@ -55,11 +55,11 @@ public class Formatters {
     /**
      * A percentage with an explicit sign
      *
-     * 2.4    →  "+2.40%"
+     * <p>2.4    →  "+2.40%"
      * -1.1   →  "-1.10%"
      *  0.0   →  "+0.00%"
      *
-     * {@code %+.2f} handles the sign automatically, including keeping the
+     * <p>{@code %+.2f} handles the sign automatically, including keeping the
      * plus on zero, which keeps a column of numbers aligned
      */
     public static String percent(double value) {
@@ -80,7 +80,7 @@ public class Formatters {
     /**
      * A share count, or an em dash if zero
      *
-     * A column of zeros is visually messy. "–" reads as "nothing here" and lets
+     * <p>A column of zeros is visually messy. "–" reads as "nothing here" and lets
      * the eye skip straight to the rows that matter
      */
     public static String shares(int count) {
@@ -95,7 +95,7 @@ public class Formatters {
     /**
      * The simulation clock
      *
-     * clock(4, 10, 11)  →  "Day 4 / 10   11:00"
+     * <p>clock(4, 10, 11)  →  "Day 4 / 10   11:00"
      */
     public static String clock(int day, int totalDays, int hour) {
         return String.format("Day %d / %d   %02d:00", day, totalDays, hour);
@@ -109,7 +109,7 @@ public class Formatters {
      * The CSS class name for a number's sign: {"gain"}, {"loss"}, or
      * {"neutral"}
      *
-     * This is so the colour rule lives in one place
+     * <p>This is so the colour rule lives in one place
      * rather than being re-decided every time in the
      * future of the build
      */
@@ -126,7 +126,7 @@ public class Formatters {
     /**
      * Shortens a long string with an ellipsis
      *
-     * truncate("Artificial Intelligence", 12)  →  "Artificial…"
+     * <p>truncate("Artificial Intelligence", 12)  →  "Artificial…"
      */
     public static String truncate(String text, int maxLength) {
         if (text == null) {

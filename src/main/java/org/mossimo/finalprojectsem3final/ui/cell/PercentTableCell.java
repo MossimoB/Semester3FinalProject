@@ -7,7 +7,7 @@ import javafx.scene.control.TableCell;
 /**
  * Displays a {Double} as a signed percentage and coloured by sign
  *
- *    2.4  →  "+2.40%"  in green
+ *    <p>2.4  →  "+2.40%"  in green
  *   -1.1  →  "-1.10%"  in red
  *    0.0  →  "+0.00%"  in grey
  *
@@ -18,7 +18,11 @@ public class PercentTableCell<S> extends TableCell<S, Double> {
     /** If true, an arrow is prefixed. Used on the market table's change column */
     private final boolean showArrow;
 
-    /** @param showArrow true to add an up or down arrow before the number */
+    /**
+     * Creates a percentage cell
+     *
+     * @param showArrow true to add an up or down arrow before the number
+     */
     public PercentTableCell(boolean showArrow) {
         this.showArrow = showArrow;
         getStyleClass().add("mono");

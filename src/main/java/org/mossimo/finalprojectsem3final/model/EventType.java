@@ -4,7 +4,7 @@ package org.mossimo.finalprojectsem3final.model;
  * The kinds of news that can hit the market, each with the range of price
  * change it causes and a headline template
  *
- * Six types affect one company. Two (boom and crash) affect every company
+ * <p>Six types affect one company. Two (boom and crash) affect every company
  */
 public enum EventType {
     /** One company jumps 5% to 10% */
@@ -56,44 +56,44 @@ public enum EventType {
         this.headlineTemplate = headlineTemplate;
     }
 
-    /** @return true if this kind of news pushes prices up */
+    /** {@return true if this kind of news pushes prices up} */
     public boolean isPositive() {
         return maxPercent > 0;
     }
 
-    /** @return a short name for the event type */
+    /** {@return a short name for the event type} */
     public String getDisplayName() {
         return displayName;
     }
 
-    /** @return the smallest price change this event can cause, in percent */
+    /** {@return the smallest price change this event can cause, in percent} */
     public double getMinPercent() {
         return minPercent;
     }
 
-    /** @return the largest price change this event can cause, in percent */
+    /** {@return the largest price change this event can cause, in percent} */
     public double getMaxPercent() {
         return maxPercent;
     }
 
-    /** @return true if the event moves every company instead of one */
+    /** {@return true if the event moves every company instead of one} */
     public boolean isMarketWide() {
         return marketWide;
     }
 
-    /** @return the headline, with {@code %s} where the company name goes */
+    /** {@return the headline, with {@code %s} where the company name goes} */
     public String getHeadlineTemplate() {
         return headlineTemplate;
     }
 
-    /** @return the six types that affect a single company */
+    /** {@return the six types that affect a single company} */
     public static EventType[] singleCompanyTypes() {
         return new EventType[]{
                 PRODUCT_LAUNCH, NEW_CONTRACT, STRONG_EARNINGS,
                 BAD_EARNINGS, PRODUCTION_PROBLEM, REGULATORY_TROUBLE};
     }
 
-    /** @return the two types that affect the whole market */
+    /** {@return the two types that affect the whole market} */
     public static EventType[] marketWideTypes() {
         return new EventType[]{MARKET_BOOM, MARKET_CRASH};
     }

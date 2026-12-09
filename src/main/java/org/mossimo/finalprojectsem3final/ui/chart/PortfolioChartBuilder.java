@@ -42,7 +42,7 @@ public class PortfolioChartBuilder {
         chart.setLegendVisible(true);
     }
 
-    /** @return the chart node, ready to place in a layout */
+    /** {@return the chart node, ready to place in a layout} */
     public LineChart<Number, Number> getChart() {
         return chart;
     }

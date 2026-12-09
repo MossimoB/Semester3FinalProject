@@ -3,7 +3,7 @@ package org.mossimo.finalprojectsem3final.app;
 /**
  * Every screen the application can show, with its FXML file and window title
  *
- * The scene manager looks screens up here, so adding a screen means adding
+ * <p>The scene manager looks screens up here, so adding a screen means adding
  * one constant and one FXML file
  */
 public enum ScreenId {
@@ -41,17 +41,17 @@ public enum ScreenId {
         this.windowTitle = windowTitle;
     }
 
-    /** @return the classpath location of this screen's FXML file */
+    /** {@return the classpath location of this screen's FXML file} */
     public String getResourcePath() {
         return VIEW_FOLDER + fileName;
     }
 
-    /** @return the bare FXML file name, without the folder */
+    /** {@return the bare FXML file name, without the folder} */
     public String getFileName() {
         return fileName;
     }
 
-    /** @return the text shown in the window's title bar */
+    /** {@return the text shown in the window's title bar} */
     public String getWindowTitle() {
         return windowTitle;
     }

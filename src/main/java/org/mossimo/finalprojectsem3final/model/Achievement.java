@@ -3,7 +3,7 @@ package org.mossimo.finalprojectsem3final.model;
 /**
  * The twelve achievements a player can earn in one game
  *
- * They are grouped into outcome, strategy, behaviour and painful ones.
+ * <p>They are grouped into outcome, strategy, behaviour and painful ones.
  * {@link org.mossimo.finalprojectsem3final.util.AchievementChecker} decides
  * which ones were earned
  */
@@ -73,12 +73,12 @@ public enum Achievement {
         this.description = description;
     }
 
-    /** @return the short title shown on the results screen */
+    /** {@return the short title shown on the results screen} */
     public String getDisplayName() {
         return displayName;
     }
 
-    /** @return one sentence explaining how it is earned */
+    /** {@return one sentence explaining how it is earned} */
     public String getDescription() {
         return description;
     }

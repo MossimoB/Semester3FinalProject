@@ -26,7 +26,7 @@ import java.util.function.Consumer;
 /**
  * A three-column grid of small price charts, one for every company
  *
- * Each chart is drawn on a {@code Canvas}, coloured green, red or grey by the
+ * <p>Each chart is drawn on a {@code Canvas}, coloured green, red or grey by the
  * company's change since the start, and shows the latest price. Clicking a
  * chart selects that company, and the selected company's chart is outlined
  */
@@ -90,7 +90,11 @@ public class MiniChartPanel extends GridPane{
         }
     }
 
-    /** @param onSelect called with the company when its chart is clicked, or null for nothing */
+    /**
+     * Sets what happens when a chart is clicked
+     *
+     * @param onSelect called with the company when its chart is clicked, or null for nothing
+     */
     public void setOnSelect(Consumer<Stock> onSelect) {
         this.onSelect = (onSelect == null) ? stock -> { } : onSelect;
     }

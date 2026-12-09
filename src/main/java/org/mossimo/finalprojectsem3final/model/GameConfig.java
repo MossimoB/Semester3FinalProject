@@ -4,7 +4,7 @@ package org.mossimo.finalprojectsem3final.model;
  * Everything that defines a game before it starts: difficulty, length,
  * trading hours, random seed and whether news events are on
  *
- * Immutable, so it can be shared and saved safely
+ * <p>Immutable, so it can be shared and saved safely
  */
 public class GameConfig {
 
@@ -22,6 +22,8 @@ public class GameConfig {
     private final boolean eventsEnabled;
 
     /**
+      * Creates a configuration from explicit values
+      *
      * @param difficulty      starting cash, target and volatility
      * @param totalDays       how many days the game lasts
      * @param marketOpenHour  first hour of each day
@@ -41,6 +43,8 @@ public class GameConfig {
     }
 
     /**
+      * Standard configuration for a normal game
+      *
      * @param difficulty the chosen difficulty
      * @return a configuration with a time-based seed and events on
      */
@@ -49,6 +53,8 @@ public class GameConfig {
     }
 
     /**
+      * Standard configuration with news events on or off
+      *
      * @param difficulty    the chosen difficulty
      * @param eventsEnabled whether news events can happen
      * @return a configuration with a time-based seed
@@ -60,6 +66,8 @@ public class GameConfig {
     }
 
     /**
+      * Configuration with a fixed seed
+      *
      * @param difficulty the chosen difficulty
      * @param seed       a fixed seed
      * @return a reproducible configuration with events on
@@ -69,6 +77,8 @@ public class GameConfig {
     }
 
     /**
+      * Configuration with a fixed seed and news events on or off
+      *
      * @param difficulty    the chosen difficulty
      * @param seed          a fixed seed
      * @param eventsEnabled whether news events can happen
@@ -80,57 +90,57 @@ public class GameConfig {
                 seed, eventsEnabled);
     }
 
-    /** @return trading hours per day, counting both the open and the close hour */
+    /** {@return trading hours per day, counting both the open and the close hour} */
     public int getHoursPerDay() {
         return marketCloseHour - marketOpenHour + 1;
     }
 
-    /** @return simulated hours in the whole game */
+    /** {@return simulated hours in the whole game} */
     public int getTotalTicks() {
         return totalDays * getHoursPerDay();
     }
 
-    /** @return the cash the player starts with */
+    /** {@return the cash the player starts with} */
     public double getStartingCash() {
         return difficulty.getStartingCash();
     }
 
-    /** @return the total value needed to win */
+    /** {@return the total value needed to win} */
     public double getTargetValue() {
         return difficulty.getTargetValue();
     }
 
-    /** @return how much wilder or calmer than normal the market is */
+    /** {@return how much wilder or calmer than normal the market is} */
     public double getVolatilityMultiplier() {
         return difficulty.getVolatilityMultiplier();
     }
 
-    /** @return the chosen difficulty */
+    /** {@return the chosen difficulty} */
     public Difficulty getDifficulty() {
         return difficulty;
     }
 
-    /** @return how many days the game lasts */
+    /** {@return how many days the game lasts} */
     public int getTotalDays() {
         return totalDays;
     }
 
-    /** @return the first hour of each trading day */
+    /** {@return the first hour of each trading day} */
     public int getMarketOpenHour() {
         return marketOpenHour;
     }
 
-    /** @return the last hour of each trading day */
+    /** {@return the last hour of each trading day} */
     public int getMarketCloseHour() {
         return marketCloseHour;
     }
 
-    /** @return the random seed, which is what a save file stores to rebuild the market */
+    /** {@return the random seed, which is what a save file stores to rebuild the market} */
     public long getSeed() {
         return seed;
     }
 
-    /** @return true if news events can happen */
+    /** {@return true if news events can happen} */
     public boolean isEventsEnabled() {
         return eventsEnabled;
     }

@@ -20,7 +20,7 @@ import java.util.Arrays;
 /**
  * Controller for the main menu
  *
- * Lets the player choose a difficulty and shows what it means, then starts a
+ * <p>Lets the player choose a difficulty and shows what it means, then starts a
  * new game, loads the saved one, or opens the high scores, settings or About
  * screen
  */
@@ -47,7 +47,7 @@ public class MainMenuController implements SceneManager.ScreenController {
     /**
      * Called by JavaFX once the FXML has loaded and the fields above are filled
      *
-     * The method must be named exactly {initialize} and annotated {@FXML}
+     * <p>The method must be named exactly {initialize} and annotated {@FXML}
      * JavaFX finds it by name, nothing calls it directly
      */
     @FXML
@@ -75,7 +75,7 @@ public class MainMenuController implements SceneManager.ScreenController {
     /**
      * Runs after the FXML has loaded, once the context exists
      *
-     * Setting the value fires the listener registered in
+     * <p>Setting the value fires the listener registered in
      * {initialize()}, which fills in both labels for free
      */
     @Override
@@ -89,7 +89,7 @@ public class MainMenuController implements SceneManager.ScreenController {
     /**
      * Fills in the two labels under the dropdown
      *
-     * Every number here is calculated from the enum. Nothing is typed into
+     * <p>Every number here is calculated from the enum. Nothing is typed into
      * the FXML, so changing a target in {@link Difficulty} updates this screen
      * with no further work
      */

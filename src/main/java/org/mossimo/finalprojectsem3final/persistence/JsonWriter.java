@@ -22,7 +22,11 @@ public class JsonWriter {
         this(true);
     }
 
-    /** @param pretty true for indented output, false for a single line */
+    /**
+     * Creates a writer with a chosen layout
+     *
+     * @param pretty true for indented output, false for a single line
+     */
     public JsonWriter(boolean pretty) {
         this.pretty = pretty;
     }
@@ -97,6 +101,8 @@ public class JsonWriter {
     }
 
     /**
+      * Writes a text field
+      *
      * @param fieldName the field name
      * @param value     the text value, or null
      * @return this writer, for chaining
@@ -108,6 +114,8 @@ public class JsonWriter {
     }
 
     /**
+      * Writes a decimal number field
+      *
      * @param fieldName the field name
      * @param value     the number
      * @return this writer, for chaining
@@ -119,6 +127,8 @@ public class JsonWriter {
     }
 
     /**
+      * Writes a whole number field
+      *
      * @param fieldName the field name
      * @param value     the number
      * @return this writer, for chaining
@@ -130,6 +140,8 @@ public class JsonWriter {
     }
 
     /**
+      * Writes a whole number field
+      *
      * @param fieldName the field name
      * @param value     the number
      * @return this writer, for chaining
@@ -141,6 +153,8 @@ public class JsonWriter {
     }
 
     /**
+      * Writes a true or false field
+      *
      * @param fieldName the field name
      * @param value     true or false
      * @return this writer, for chaining
@@ -191,6 +205,8 @@ public class JsonWriter {
     }
 
     /**
+      * Writes a whole number
+      *
      * @param number the value
      * @return this writer, for chaining
      */
@@ -202,6 +218,8 @@ public class JsonWriter {
     }
 
     /**
+      * Writes true or false
+      *
      * @param flag the value
      * @return this writer, for chaining
      */
@@ -259,7 +277,7 @@ public class JsonWriter {
         return escaped.toString();
     }
 
-    /** @return the JSON written so far */
+    /** {@return the JSON written so far} */
     @Override
     public String toString() {
         return out.toString();

@@ -3,15 +3,15 @@ package org.mossimo.finalprojectsem3final.model;
 /**
  * How hard the game is
  *
- * Each level changes three things: how much money you start with, how much
+ * <p>Each level changes three things: how much money you start with, how much
  * you need to reach, and how violently the market moves
  *
- *   Level    Start     Target    Gain needed   Volatility
+ *   <p>Level    Start     Target    Gain needed   Volatility
  *   Easy     $10,000   $13,000       +30%      × 0.75  (calmer)
  *   Normal   $10,000   $15,000       +50%      × 1.00
  *   Hard     $10,000   $20,000      +100%      × 1.40  (wilder)
  *
- * Note that Hard is not simply "harder". A 1.4× volatility multiplier makes
+ * <p>Note that Hard is not simply "harder". A 1.4× volatility multiplier makes
  * a +100% run genuinely possible
  */
 public enum Difficulty {
@@ -47,7 +47,7 @@ public enum Difficulty {
     /**
      * Multiplies every company's volatility
      *
-     * 0.75 makes MedCore's 0.020 become 0.015 and QuantumAI's 0.100 become
+     * <p>0.75 makes MedCore's 0.020 become 0.015 and QuantumAI's 0.100 become
      * 0.075. The relative risk between companies is preserved; only the overall
      * intensity changes
      */
@@ -74,38 +74,38 @@ public enum Difficulty {
     /**
      * The percentage gain the player must achieve to win.
      *
-     * requiredGain = (target - start) / start × 100
+     * <p>requiredGain = (target - start) / start × 100
      */
     public double getRequiredGainPercent() {
         return (targetValue - startingCash) / startingCash * 100.0;
     }
 
-    /** @return the name shown in the dropdown */
+    /** {@return the name shown in the dropdown} */
     public String getDisplayName() {
         return displayName;
     }
 
-    /** @return the cash the player starts with */
+    /** {@return the cash the player starts with} */
     public double getStartingCash() {
         return startingCash;
     }
 
-    /** @return the total value needed to win */
+    /** {@return the total value needed to win} */
     public double getTargetValue() {
         return targetValue;
     }
 
-    /** @return how much every company's volatility is scaled by */
+    /** {@return how much every company's volatility is scaled by} */
     public double getVolatilityMultiplier() {
         return volatilityMultiplier;
     }
 
-    /** @return how many trading days the game lasts */
+    /** {@return how many trading days the game lasts} */
     public int getTotalDays() {
         return totalDays;
     }
 
-    /** @return one sentence describing the level, shown under the dropdown */
+    /** {@return one sentence describing the level, shown under the dropdown} */
     public String getDescription() {
         return description;
     }

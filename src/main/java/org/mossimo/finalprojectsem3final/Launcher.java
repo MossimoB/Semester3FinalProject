@@ -5,7 +5,7 @@ import javafx.application.Application;
 /**
  * Plain entry point that does not extend Application
  *
- * IDE run configurations and packaged jars can start this class even when the
+ * <p>IDE run configurations and packaged jars can start this class even when the
  * JavaFX runtime is on the classpath instead of the module path
  */
 public class Launcher {

@@ -83,7 +83,7 @@ public class Dialogs {
     /**
      * Creates an Alert wearing the application's stylesheets
      *
-     * A JavaFX Alert opens in its own Window with its own Scene, so it does
+     * <p>A JavaFX Alert opens in its own Window with its own Scene, so it does
      * NOT inherit the stylesheets attached to the main scene
      * Without this method, every dialog in a dark-themed
      * application appears as a bright grey system box

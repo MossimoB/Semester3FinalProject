@@ -15,7 +15,7 @@ import java.util.Map;
 /**
  * Controller for the About screen
  *
- * Explains every statistic shown in the game in plain words, lists the
+ * <p>Explains every statistic shown in the game in plain words, lists the
  * keyboard shortcuts and shows the credits. Opened from the main menu or with F1
  */
 public class AboutController implements SceneManager.ScreenController {

@@ -11,7 +11,7 @@ import java.util.Map;
 /**
  * Application-wide keyboard shortcuts
  *
- * Navigation keys are handled here directly. Keys whose meaning depends on the
+ * <p>Navigation keys are handled here directly. Keys whose meaning depends on the
  * current screen (play, speed, save) are looked up in a table that each screen
  * fills in with {@link #register} when it opens
  */
@@ -35,7 +35,7 @@ public final class KeyboardShortcuts {
     /**
      * Attaches the shortcut handler to the scene
      *
-     * Keys are ignored while a text field has focus so typing a quantity never
+     * <p>Keys are ignored while a text field has focus so typing a quantity never
      * triggers a shortcut
      *
      * @param scene   the single scene the whole application uses
@@ -137,7 +137,7 @@ public final class KeyboardShortcuts {
         }
     }
 
-    /** @return key name to description pairs, in display order, for the About screen */
+    /** {@return key name to description pairs, in display order, for the About screen} */
     public static Map<String, String> getHelp() {
         return new LinkedHashMap<>(HELP);
     }

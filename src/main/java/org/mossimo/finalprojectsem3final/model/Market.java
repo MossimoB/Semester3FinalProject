@@ -27,11 +27,11 @@ public class Market {
     /**
      * Builds the standard six-company market described in our proposal
      *
-     * The numbers below are the whole game design in one table. Read them as
+     * <p>The numbers below are the whole game design in one table. Read them as
      * a set of trade-offs offered to the player:
      *
      *
-     *   Symbol  Company     Start   Volatility  Trend     The pitch to the player
+     *   <p>Symbol  Company     Start   Volatility  Trend     The pitch to the player
      *   ------  ---------   ------  ----------  --------  ----------------------------
      *   NVT     NovaTech    $100     0.060      +0.0020   Solid grower, real swings
      *   GRG     GreenGrid    $75     0.040      +0.0015   Steady, unexciting, reliable
@@ -41,11 +41,11 @@ public class Market {
      *   QAI     QuantumAI   $150     0.100      +0.0030   The gamble. Best and worst.
      *
      *
-     * AeroWorks has a negative trend deliberately. Without at least one
+     * <p>AeroWorks has a negative trend deliberately. Without at least one
      * company that loses money over time, "buy everything and wait" is a winning
      * strategy and the game has no decisions in it
      *
-     * QuantumAI has the highest trend AND the highest volatility, so over ten
+     * <p>QuantumAI has the highest trend AND the highest volatility, so over ten
      * days it is usually either the best or the worst performer. That is the
      * risk/reward trade-off the whole simulation is built around
      */
@@ -56,10 +56,10 @@ public class Market {
     /**
      * Builds the standard market with every volatility scaled by a multiplier.
      *
-     * Easy passes 0.75 for a calmer market
+     * <p>Easy passes 0.75 for a calmer market
      * Hard passes 1.40 for a wilder one
      *
-     * The relative risk between companies is preserved:
+     * <p>The relative risk between companies is preserved:
      * QuantumAI stays five times as volatile as MedCore at every difficulty
      * Only the overall intensity changes
      *
@@ -97,7 +97,11 @@ public class Market {
         return market;
     }
 
-    /** @param stock a company to add to the board */
+    /**
+     * Adds a company to the board
+     *
+     * @param stock a company to add to the board
+     */
     public void addStock(Stock stock) {
         stocks.add(stock);
     }
@@ -108,14 +112,14 @@ public class Market {
     /**
      * Moves every stock forward one simulated hour
      *
-     * Called once per tick
+     * <p>Called once per tick
      *
-     * Every stock moves independently. There is no correlation between them,
+     * <p>Every stock moves independently. There is no correlation between them,
      * which is a simplification: in a real market, bad news for one aerospace
      * company tends to drag the whole sector down. The future news market-wide boom
      * and crash events are how this project approximates that
      *
-     * * * Ww should mention this in our presentation as a known limitation
+     * <p>* * Ww should mention this in our presentation as a known limitation
      *
      * @return the percentage change applied to each stock, in the same order as {#getStocks()}
      */
@@ -152,7 +156,7 @@ public class Market {
     /**
      * The market index: the average total percentage change across all companies
      *
-     * This is the number the player is competing against
+     * <p>This is the number the player is competing against
      * If the index is +18% and their portfolio is up 12%, they picked badly even though they
      * made money. The results screen uses this to decide whether the
      * player genuinely "beat the market" or merely rode it upward
@@ -185,7 +189,7 @@ public class Market {
         return stocks.size();
     }
 
-    /** @return the random source that moves prices */
+    /** {@return the random source that moves prices} */
     public PriceGenerator getPriceGenerator() {
         return priceGenerator;
     }

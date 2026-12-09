@@ -4,7 +4,7 @@ package org.mossimo.finalprojectsem3final.model;
  * The outcome of a buy or sell: either the completed transaction or the reason
  * it was refused
  *
- * Trades never throw exceptions for normal mistakes like not having enough
+ * <p>Trades never throw exceptions for normal mistakes like not having enough
  * cash. They return one of these instead, so the interface can show the
  * message directly
  */
@@ -53,6 +53,8 @@ public class TradeResult {
      */
 
     /**
+      * Rejection for a quantity of zero or less
+      *
      * @param requested the quantity the player typed
      * @return a rejection explaining that at least one share is needed
      */
@@ -62,6 +64,8 @@ public class TradeResult {
     }
 
     /**
+      * Rejection for a purchase the player cannot afford
+      *
      * @param cost          what the trade would cost
      * @param cashAvailable what the player has
      * @return a rejection that shows both amounts
@@ -73,6 +77,8 @@ public class TradeResult {
     }
 
     /**
+      * Rejection for selling more shares than the player owns
+      *
      * @param requested shares the player tried to sell
      * @param owned     shares the player actually has
      * @param symbol    the company's ticker
@@ -84,7 +90,7 @@ public class TradeResult {
                         requested, symbol, owned));
     }
 
-    /** @return a rejection for trades attempted after the game has ended */
+    /** {@return a rejection for trades attempted after the game has ended} */
     public static TradeResult marketClosed() {
         return rejected(Failure.MARKET_CLOSED,
                 "The simulation has finished. The market is closed.");
@@ -106,7 +112,7 @@ public class TradeResult {
     /**
      * Why it was rejected or {Failure#NONE} if it succeeded
      *
-     * (Assert on this in tests)
+     * <p>(Assert on this in tests)
      */
     public Failure getFailure() {
         return failure;

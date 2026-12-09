@@ -18,7 +18,7 @@ import java.util.Map;
 /**
  * Saves and loads a game in progress as JSON
  *
- * The market is not stored. Only the seed and the number of hours played are
+ * <p>The market is not stored. Only the seed and the number of hours played are
  * saved, and loading rebuilds the market by replaying those hours from the
  * same seed, which reproduces every price exactly. Cash, holdings and trades
  * came from the player, so those are stored directly
@@ -34,12 +34,16 @@ public class SaveGameService {
         this(defaultSaveDirectory().resolve("savegame.json"));
     }
 
-    /** @param saveFile where to read and write, used by tests to point at a temporary file */
+    /**
+     * Uses a specific save file
+     *
+     * @param saveFile where to read and write, used by tests to point at a temporary file
+     */
     public SaveGameService(Path saveFile) {
         this.saveFile = saveFile;
     }
 
-    /** @return the {@code .stocksim} folder in the user's home directory */
+    /** {@return the {@code .stocksim} folder in the user's home directory} */
     public static Path defaultSaveDirectory() {
         return Path.of(System.getProperty("user.home"), ".stocksim");
     }
@@ -56,6 +60,8 @@ public class SaveGameService {
     }
 
     /**
+      * Turns a game into save file text
+      *
      * @param game the game to describe
      * @return the save file contents
      */
@@ -122,7 +128,7 @@ public class SaveGameService {
         return writer.toString();
     }
 
-    /** @return true if there is a save file to load */
+    /** {@return true if there is a save file to load} */
     public boolean saveExists() {
         return Files.isRegularFile(saveFile);
     }
@@ -240,7 +246,7 @@ public class SaveGameService {
         Files.deleteIfExists(saveFile);
     }
 
-    /** @return the file this service reads and writes */
+    /** {@return the file this service reads and writes} */
     public Path getSaveFile() {
         return saveFile;
     }

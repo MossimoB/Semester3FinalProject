@@ -33,6 +33,8 @@ public class AchievementChecker {
     }
 
     /**
+      * Checks every achievement against a finished game
+      *
      * @param game a finished game
      * @return every achievement earned, in declaration order
      */

@@ -29,7 +29,7 @@ import java.util.Set;
 /**
  * Controller for the end-of-game screen
  *
- * Shows the verdict, the final numbers, how the player did against the market
+ * <p>Shows the verdict, the final numbers, how the player did against the market
  * index, the best and worst trades, a chart of the account value by day and
  * the achievements earned. It also records the high score and deletes the save
  * file, since a finished game cannot be resumed

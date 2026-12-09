@@ -25,6 +25,8 @@ public class HighScore {
     private final String playedAt;
 
     /**
+      * Creates a score from explicit values, used when loading the scores file
+      *
      * @param difficulty          the difficulty's enum name
      * @param startingCash        cash at the start
      * @param finalValue          total value at the end
@@ -73,12 +75,12 @@ public class HighScore {
         return returnPercent - marketReturnPercent;
     }
 
-    /** @return true if the player's return was higher than the market's */
+    /** {@return true if the player's return was higher than the market's} */
     public boolean beatTheMarket() {
         return getAlpha() > 0;
     }
 
-    /** @return the difficulty's enum name */
+    /** {@return the difficulty's enum name} */
     public String getDifficulty() {
         return difficulty;
     }
@@ -93,42 +95,42 @@ public class HighScore {
         return difficulty;
     }
 
-    /** @return cash at the start */
+    /** {@return cash at the start} */
     public double getStartingCash() {
         return startingCash;
     }
 
-    /** @return total value at the end */
+    /** {@return total value at the end} */
     public double getFinalValue() {
         return finalValue;
     }
 
-    /** @return the player's return, in percent */
+    /** {@return the player's return, in percent} */
     public double getReturnPercent() {
         return returnPercent;
     }
 
-    /** @return the market index for the same run, in percent */
+    /** {@return the market index for the same run, in percent} */
     public double getMarketReturnPercent() {
         return marketReturnPercent;
     }
 
-    /** @return true if the target was reached */
+    /** {@return true if the target was reached} */
     public boolean isWon() {
         return won;
     }
 
-    /** @return how many trades were made */
+    /** {@return how many trades were made} */
     public int getTradeCount() {
         return tradeCount;
     }
 
-    /** @return the seed the game was played with */
+    /** {@return the seed the game was played with} */
     public long getSeed() {
         return seed;
     }
 
-    /** @return when the game finished, as {@code yyyy-MM-dd HH:mm} */
+    /** {@return when the game finished, as {@code yyyy-MM-dd HH:mm}} */
     public String getPlayedAt() {
         return playedAt;
     }

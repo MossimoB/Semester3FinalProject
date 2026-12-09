@@ -22,7 +22,7 @@ public class AppContext {
     /**
      * Navigation set once by Main at startup
      *
-     * Controllers navigate through the context rather than each holding
+     * <p>Controllers navigate through the context rather than each holding
      * their own reference to the Stage
      */
     private SceneManager sceneManager;
@@ -48,12 +48,14 @@ public class AppContext {
         return currentGame;
     }
 
-    /** @return true if a game has been started or loaded */
+    /** {@return true if a game has been started or loaded} */
     public boolean hasGame() {
         return currentGame != null;
     }
 
     /**
+      * Returns the current game, failing loudly if there is none
+      *
      * @return the current game
      * @throws IllegalStateException if no game has been started, which means a screen was opened too early
      */
@@ -65,52 +67,72 @@ public class AppContext {
         return currentGame;
     }
 
-    /** @return the current game, or null if there is none */
+    /** {@return the current game, or null if there is none} */
     public Game getCurrentGame() {
         return currentGame;
     }
 
-    /** @param game the game to make current, used after loading a save */
+    /**
+     * Replaces the current game
+     *
+     * @param game the game to make current, used after loading a save
+     */
     public void setCurrentGame(Game game) {
         this.currentGame = game;
     }
 
-    /** @return the difficulty chosen on the main menu */
+    /** {@return the difficulty chosen on the main menu} */
     public Difficulty getSelectedDifficulty() {
         return selectedDifficulty;
     }
 
-    /** @param difficulty the difficulty chosen on the main menu */
+    /**
+     * Remembers the difficulty for the next new game
+     *
+     * @param difficulty the difficulty chosen on the main menu
+     */
     public void setSelectedDifficulty(Difficulty difficulty) {
         this.selectedDifficulty = difficulty;
     }
 
-    /** @return the clock speed multiplier chosen in the settings */
+    /** {@return the clock speed multiplier chosen in the settings} */
     public double getClockSpeed() {
         return clockSpeed;
     }
 
-    /** @param clockSpeed the clock speed multiplier, for example 2.0 */
+    /**
+     * Sets the speed new games start at
+     *
+     * @param clockSpeed the clock speed multiplier, for example 2.0
+     */
     public void setClockSpeed(double clockSpeed) {
         this.clockSpeed = clockSpeed;
     }
 
-    /** @return true if new games should include news events */
+    /** {@return true if new games should include news events} */
     public boolean isEventsEnabled() {
         return eventsEnabled;
     }
 
-    /** @param eventsEnabled whether new games should include news events */
+    /**
+     * Turns news events on or off for new games
+     *
+     * @param eventsEnabled whether new games should include news events
+     */
     public void setEventsEnabled(boolean eventsEnabled) {
         this.eventsEnabled = eventsEnabled;
     }
 
-    /** @return the navigation object for the window */
+    /** {@return the navigation object for the window} */
     public SceneManager getSceneManager() {
         return sceneManager;
     }
 
-    /** @param sceneManager the navigation object, set once at start-up */
+    /**
+     * Connects the navigation object
+     *
+     * @param sceneManager the navigation object, set once at start-up
+     */
     public void setSceneManager(SceneManager sceneManager) {
         this.sceneManager = sceneManager;
     }

@@ -6,11 +6,11 @@ import java.util.List;
 /**
  * A single fictional company's stock
  *
- * Holds identity (symbol, name, industry), the two settings that control how
+ * <p>Holds identity (symbol, name, industry), the two settings that control how
  * it moves ({volatility} and {trend}), its current and previous
  * price, and the full list of every price it has had
  *
- * All money values are plain {double} dollars. That is accurate enough
+ * <p>All money values are plain {double} dollars. That is accurate enough
  * for a simulation
  */
 public class Stock {
@@ -48,7 +48,7 @@ public class Stock {
     /**
      * Long-run drift per hour, as a fraction
      *
-     * 0.002 means this company gains about 0.2% per simulated hour on
+     * <p>0.002 means this company gains about 0.2% per simulated hour on
      * average, before randomness. A negative trend is a company in decline.
      * This is what makes some companies worth holding and others worth
      * avoiding
@@ -104,7 +104,7 @@ public class Stock {
     /**
      * Moves this stock to a new price
      *
-     * Three things happen, in this order:
+     * <p>Three things happen, in this order:
      *      The current price becomes the previous price
      *      The new price is stored, floored at {#MINIMUM_PRICE}
      *      The new price is appended to the history
@@ -120,9 +120,9 @@ public class Stock {
     /**
      * Percentage change since the previous tick
      *
-     *   percentChange = (current - previous) / previous × 100
+     *   <p>percentChange = (current - previous) / previous × 100
      *
-     * Shown in the "Change" column of the market table. Green above zero,
+     * <p>Shown in the "Change" column of the market table. Green above zero,
      * red below, which Week 6's {PercentTableCell} handles
      *
      * @return e.g. 2.4 for a 2.4% rise, -1.1 for a 1.1% fall
@@ -140,7 +140,7 @@ public class Stock {
     /**
      * Percentage change since day 1
      *
-     * Same formula as {#getPercentChange()}, measured from
+     * <p>Same formula as {#getPercentChange()}, measured from
      * {#startingPrice} instead of the last tick. This is the number that
      * tells the player whether a company has actually done well overall, rather
      * than whether it happened to twitch upward in the last hour
@@ -155,7 +155,7 @@ public class Stock {
     /**
      * Dollar change since the previous tick. Positive for a rise
      *
-     * Used by the stock detail header, which shows both the dollar
+     * <p>Used by the stock detail header, which shows both the dollar
      * and the percentage move
      */
     public double getPriceChange() {
@@ -165,7 +165,7 @@ public class Stock {
     /**
      * A plain-English risk label derived from volatility
      *
-     * Shown on the stock detail screen so the player can judge a company
+     * <p>Shown on the stock detail screen so the player can judge a company
      * without having to interpret a decimal
      * The thresholds are arbitrary but consistent
      */
@@ -190,47 +190,47 @@ public class Stock {
     /*
             getters
      */
-    /** @return the three-letter ticker, for example NVT */
+    /** {@return the three-letter ticker, for example NVT} */
     public String getSymbol() {
         return symbol;
     }
 
-    /** @return the full company name */
+    /** {@return the full company name} */
     public String getCompanyName() {
         return companyName;
     }
 
-    /** @return the company's industry */
+    /** {@return the company's industry} */
     public String getIndustry() {
         return industry;
     }
 
-    /** @return a one-line description shown on the dashboard */
+    /** {@return a one-line description shown on the dashboard} */
     public String getDescription() {
         return description;
     }
 
-    /** @return the price at the start of the game */
+    /** {@return the price at the start of the game} */
     public double getStartingPrice() {
         return startingPrice;
     }
 
-    /** @return how much the price swings each hour, as a fraction */
+    /** {@return how much the price swings each hour, as a fraction} */
     public double getVolatility() {
         return volatility;
     }
 
-    /** @return the average hourly drift, as a fraction */
+    /** {@return the average hourly drift, as a fraction} */
     public double getTrend() {
         return trend;
     }
 
-    /** @return the latest price */
+    /** {@return the latest price} */
     public double getCurrentPrice() {
         return currentPrice;
     }
 
-    /** @return the price one hour ago */
+    /** {@return the price one hour ago} */
     public double getPreviousPrice() {
         return previousPrice;
     }

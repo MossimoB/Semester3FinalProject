@@ -18,7 +18,11 @@ public class Portfolio {
     /** Every completed trade, oldest first */
     private final List<Transaction> transactions = new ArrayList<>();
 
-    /** @param startingCash the cash the player starts with */
+    /**
+     * Creates an empty account holding only cash
+     *
+     * @param startingCash the cash the player starts with
+     */
     public Portfolio(double startingCash) {
         this.startingCash = startingCash;
         this.cash = startingCash;
@@ -31,7 +35,7 @@ public class Portfolio {
     /**
      * Buys shares only if the player can afford them
      *
-     * Checks happen in a deliberate order: quantity first, then cost
+     * <p>Checks happen in a deliberate order: quantity first, then cost
      *
      * @return a {TradeResult} that is either successful or carries the
      *         reason it was rejected. Never null
@@ -148,7 +152,7 @@ public class Portfolio {
     /**
      * Overall rate of return on the starting balance.
      *
-     * returnPercent = (totalValue - startingCash) / startingCash × 100
+     * <p>returnPercent = (totalValue - startingCash) / startingCash × 100
      */
     public double getReturnPercent() {
         if (startingCash == 0) {
@@ -170,6 +174,8 @@ public class Portfolio {
             access
      */
     /**
+      * Looks up the player's position in one company
+      *
      * @param symbol a ticker
      * @return the position in that company, or null if none is held
      */
@@ -192,12 +198,12 @@ public class Portfolio {
         return transactions.size();
     }
 
-    /** @return cash not invested */
+    /** {@return cash not invested} */
     public double getCash() {
         return cash;
     }
 
-    /** @return the cash the player started with */
+    /** {@return the cash the player started with} */
     public double getStartingCash() {
         return startingCash;
     }

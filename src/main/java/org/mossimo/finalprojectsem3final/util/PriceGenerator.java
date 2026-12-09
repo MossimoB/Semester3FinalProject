@@ -7,22 +7,22 @@ import java.util.Random;
 /**
  * Generates simulated market movement, one step per simulated hour:
  *
- *   percentChange = trend + (volatility × Z)     where Z ~ N(0, 1)
+ *   <p>percentChange = trend + (volatility × Z)     where Z ~ N(0, 1)
  *   newPrice      = currentPrice × (1 + percentChange)
  *
- * Why it's built this way:
+ * <p>Why it's built this way:
  *
- * - Percent, not dollars: a $150 stock moves in bigger dollar steps than a
+ * <p>- Percent, not dollars: a $150 stock moves in bigger dollar steps than a
  *   $40 one at the same volatility, like real markets
  *
- * - Gaussian Z, not uniform: {nextGaussian()} makes small moves common
+ * <p>- Gaussian Z, not uniform: {nextGaussian()} makes small moves common
  *   and large moves rare, so the chart looks like a price chart.
  *   {nextDouble()} would make +6% as likely as +0.1%
  *
- * - Trend is added: it shifts the bell curve off zero, so a stock drifts
+ * <p>- Trend is added: it shifts the bell curve off zero, so a stock drifts
  *   upward over time while any single hour can still be down
  *
- * Example: price $100.00, volatility 0.06, trend 0.002, Z = +0.8
+ * <p>Example: price $100.00, volatility 0.06, trend 0.002, Z = +0.8
  *          → 0.002 + 0.048 = +5.0% → $105.00
  */
 
@@ -46,11 +46,11 @@ public class PriceGenerator {
     /**
      * Seeded constructor, used by tests and by the future save files
      *
-     * The same seed always produces the same sequence of prices. That is what
+     * <p>The same seed always produces the same sequence of prices. That is what
      * makes {PriceGeneratorTest} possible: you cannot write an assertion
      * about a number you cannot predict
      *
-     * Loading a game resumes the same market rather than a new one
+     * <p>Loading a game resumes the same market rather than a new one
      *
      * @param seed any long. The same seed gives the same market, every time
      */
@@ -65,7 +65,7 @@ public class PriceGenerator {
     /**
      * Calculates and applies one price movement for the given stock
      *
-     * Called once per stock per simulated hour
+     * <p>Called once per stock per simulated hour
      *
      * @param stock the stock to move. It is modified in place
      * @return the percentage change that was actually applied
@@ -97,7 +97,7 @@ public class PriceGenerator {
     /**
      * Applies a one-off shock to a stock, ignoring volatility and trend
      *
-     * Used by news events: "NovaTech announces a breakthrough"
+     * <p>Used by news events: "NovaTech announces a breakthrough"
      * becomes {applyShock(novaTech, 8.5)}
      *
      * @param stock   the stock to shock
@@ -111,7 +111,7 @@ public class PriceGenerator {
     /**
      * A uniformly random double in the range [min, max)
      *
-     * Used to size an event: a "Product Launch" is defined as
+     * <p>Used to size an event: a "Product Launch" is defined as
      * +5% to +10%, which becomes {randomBetween(5, 10)}
      */
     public double randomBetween(double min, double max) {
@@ -131,7 +131,7 @@ public class PriceGenerator {
     /**
      * Returns true with the given probability
      *
-     * {rollChance(0.15)} is true about 15% of the time
+     * <p>{rollChance(0.15)} is true about 15% of the time
      *
      * @param probability 0.0 means never, 1.0 means always
      */
@@ -148,7 +148,7 @@ public class PriceGenerator {
                 Math.min(MAX_CHANGE_PER_TICK, fractionalChange));
     }
 
-    /** @return the underlying random source, shared with the event generator */
+    /** {@return the underlying random source, shared with the event generator} */
     public Random getRandom() {
         return random;
     }

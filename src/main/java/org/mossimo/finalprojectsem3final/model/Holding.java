@@ -14,7 +14,7 @@ public class Holding {
      * The company. Final, because a Holding is always about one company; buying
      * a different company creates a different Holding
      *
-     * Holding keeps a reference to the live Stock object rather than copying
+     * <p>Holding keeps a reference to the live Stock object rather than copying
      * its price. That is deliberate because when the market ticks and the Stock's price
      * changes, {#getCurrentValue()} is immediately correct with no
      * bookkeeping. If this stored a copied price, every holding would need
@@ -45,10 +45,10 @@ public class Holding {
     /**
      * Adds shares and recalculates the weighted average cost
      *
-     *   totalPaid  = (oldShares × oldAverage) + (newShares × price)
+     *   <p>totalPaid  = (oldShares × oldAverage) + (newShares × price)
      *   newAverage = totalPaid / (oldShares + newShares)
      *
-     * The first term is what you already had invested; the second is what you
+     * <p>The first term is what you already had invested; the second is what you
      * just spent. Divide the combined cost by the combined share count and you
      * have the new average
      *
@@ -92,7 +92,7 @@ public class Holding {
     /**
      * What these shares are worth at today's price
      *
-     * currentValue = shares × currentPrice
+     * <p>currentValue = shares × currentPrice
      */
     public double getCurrentValue() {
         return shares * stock.getCurrentPrice();
@@ -101,7 +101,7 @@ public class Holding {
     /**
      * What the player paid for the shares they still hold
      *
-     * costBasis = shares × averageCost
+     * <p>costBasis = shares × averageCost
      */
     public double getCostBasis() {
         return shares * averageCost;
@@ -115,9 +115,9 @@ public class Holding {
     /**
      * Unrealised profit or loss as a percentage of what was invested
      *
-     * returnPercent = profitLoss / costBasis × 100
+     * <p>returnPercent = profitLoss / costBasis × 100
      *
-     * Returns 0 for an empty holding rather than dividing by zero
+     * <p>Returns 0 for an empty holding rather than dividing by zero
      */
     public double getReturnPercent() {
         double cost = getCostBasis();
@@ -152,22 +152,22 @@ public class Holding {
     /*
             getters
      */
-    /** @return the company held */
+    /** {@return the company held} */
     public Stock getStock() {
         return stock;
     }
 
-    /** @return the company's ticker */
+    /** {@return the company's ticker} */
     public String getSymbol() {
         return stock.getSymbol();
     }
 
-    /** @return how many shares are held */
+    /** {@return how many shares are held} */
     public int getShares() {
         return shares;
     }
 
-    /** @return the weighted average price paid per share */
+    /** {@return the weighted average price paid per share} */
     public double getAverageCost() {
         return averageCost;
     }

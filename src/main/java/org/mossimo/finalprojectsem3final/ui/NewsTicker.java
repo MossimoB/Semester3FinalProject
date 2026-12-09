@@ -14,7 +14,7 @@ import javafx.util.Duration;
 /**
  * The news strip on the dashboard
  *
- * A new headline appears at full brightness with a green or red arrow, stays
+ * <p>A new headline appears at full brightness with a green or red arrow, stays
  * for six seconds, then fades to a dim state so it does not distract
  */
 public class NewsTicker extends HBox {

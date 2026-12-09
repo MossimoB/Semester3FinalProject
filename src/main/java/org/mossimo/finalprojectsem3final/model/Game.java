@@ -7,7 +7,7 @@ import org.mossimo.finalprojectsem3final.util.PriceGenerator;
  * One complete game: the settings, the random source, the market, the
  * player's portfolio and the simulation that drives them
  *
- * Built only through the static factory methods so the pieces are always wired
+ * <p>Built only through the static factory methods so the pieces are always wired
  * together the same way
  */
 public class Game {
@@ -51,6 +51,8 @@ public class Game {
     }
 
     /**
+      * Starts a fresh game
+      *
      * @param difficulty the chosen difficulty
      * @return a new game with a random seed and news events on
      */
@@ -59,6 +61,8 @@ public class Game {
     }
 
     /**
+      * Starts a fresh game with news events on or off
+      *
      * @param difficulty    the chosen difficulty
      * @param eventsEnabled whether news events can happen
      * @return a new game with a random seed
@@ -68,6 +72,8 @@ public class Game {
     }
 
     /**
+      * Builds a game from a fixed seed
+      *
      * @param difficulty the chosen difficulty
      * @param seed       the random seed, so the same market can be replayed
      * @return a game whose prices are fully determined by the seed
@@ -77,6 +83,8 @@ public class Game {
     }
 
     /**
+      * Builds a game from a fixed seed with news events on or off
+      *
      * @param difficulty    the chosen difficulty
      * @param seed          the random seed
      * @param eventsEnabled whether news events can happen
@@ -97,37 +105,37 @@ public class Game {
         return create(GameConfig.seeded(difficulty, seed, false));
     }
 
-    /** @return a brand new game with the same difficulty and event setting but a new seed */
+    /** {@return a brand new game with the same difficulty and event setting but a new seed} */
     public Game restart() {
         return newGame(config.getDifficulty(), config.isEventsEnabled());
     }
 
-    /** @return the settings this game was built with */
+    /** {@return the settings this game was built with} */
     public GameConfig getConfig() {
         return config;
     }
 
-    /** @return the seeded random source shared by prices and events */
+    /** {@return the seeded random source shared by prices and events} */
     public PriceGenerator getPriceGenerator() {
         return priceGenerator;
     }
 
-    /** @return the news event source */
+    /** {@return the news event source} */
     public EventGenerator getEventGenerator() {
         return eventGenerator;
     }
 
-    /** @return the six companies */
+    /** {@return the six companies} */
     public Market getMarket() {
         return market;
     }
 
-    /** @return the player's account */
+    /** {@return the player's account} */
     public Portfolio getPortfolio() {
         return portfolio;
     }
 
-    /** @return the clock and rules */
+    /** {@return the clock and rules} */
     public Simulation getSimulation() {
         return simulation;
     }

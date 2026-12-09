@@ -26,33 +26,33 @@ public enum SimulationState {
         this.displayName = displayName;
     }
 
-    /** @return true if pressing Play should do something */
+    /** {@return true if pressing Play should do something} */
     public boolean canStart() {
         return this == NOT_STARTED || this == PAUSED;
     }
 
-    /** @return true if pressing Pause should do something */
+    /** {@return true if pressing Pause should do something} */
     public boolean canPause() {
         return this == RUNNING;
     }
 
-    /** @return true if the clock should advance on the next tick */
+    /** {@return true if the clock should advance on the next tick} */
     public boolean isTicking() {
         return this == RUNNING;
     }
 
 
-    /** @return true if the player is allowed to trade */
+    /** {@return true if the player is allowed to trade} */
     public boolean canTrade() {
         return this != FINISHED;
     }
 
-    /** @return true once the game is over and the results screen should appear */
+    /** {@return true once the game is over and the results screen should appear} */
     public boolean isOver() {
         return this == FINISHED;
     }
 
-    /** @return the word shown next to the clock, for example Paused */
+    /** {@return the word shown next to the clock, for example Paused} */
     public String getDisplayName() {
         return displayName;
     }

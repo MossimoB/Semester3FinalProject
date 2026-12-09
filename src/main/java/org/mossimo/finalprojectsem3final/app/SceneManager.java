@@ -33,7 +33,7 @@ public class SceneManager {
     /**
      * The screen shown before this one
      *
-     * The high scores screen is reachable from both the main menu and the
+     * <p>The high scores screen is reachable from both the main menu and the
      * results screen, so a hard-coded Back destination strands whoever came the
      * other way. Remembering one step of history fixes it without building a
      * full navigation stack
@@ -41,6 +41,8 @@ public class SceneManager {
     private ScreenId previousScreen;
 
     /**
+      * Creates the manager for the application window
+      *
      * @param stage   the application window
      * @param context shared state, which is given a reference back to this manager
      */
@@ -137,17 +139,17 @@ public class SceneManager {
             access
      */
 
-    /** @return the application window */
+    /** {@return the application window} */
     public Stage getStage() {
         return stage;
     }
 
-    /** @return the single scene the whole application uses */
+    /** {@return the single scene the whole application uses} */
     public Scene getScene() {
         return scene;
     }
 
-    /** @return the screen on display */
+    /** {@return the screen on display} */
     public ScreenId getCurrentScreen() {
         return currentScreen;
     }
@@ -177,17 +179,17 @@ public class SceneManager {
      *  JavaFX calls the controller's {initialize()} method during {loader.load()}, which is before {init()} runs
      *  So at {initialize()} time the context is still null
      *
-     * Any controller that needs the AppContext implements it,
+     * <p>Any controller that needs the AppContext implements it,
      * and load() hands the context over right after the FXML finishes loading
      *
-     *  Getting this backwards produces a NullPointerException
+     *  <p>Getting this backwards produces a NullPointerException
      */
     public interface ScreenController {
 
         /**
          * Called once, after the FXML has loaded
          *
-         * Anything that needs a shared state (loading data, starting the clock, drawing charts)
+         * <p>Anything that needs a shared state (loading data, starting the clock, drawing charts)
          *
          * @param context the shared application state
          */

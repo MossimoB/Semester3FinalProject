@@ -7,9 +7,9 @@ import javafx.scene.control.TableCell;
 /**
  * Displays a {Double} as formatted money
  *
- * Usage in a controller:
+ * <p>Usage in a controller:
  *
- *   priceColumn.setCellValueFactory(cell -&gt;
+ *   <p>priceColumn.setCellValueFactory(cell -&gt;
  *           new SimpleObjectProperty&lt;&gt;(cell.getValue().getCurrentPrice());
  *   priceColumn.setCellFactory(column -&gt; new MoneyTableCell&lt;&gt;(false));
  *
@@ -23,7 +23,11 @@ public class MoneyTableCell<S> extends TableCell<S, Double> {
      */
     private final boolean coloured;
 
-    /** @param coloured true to colour the amount green or red by sign */
+    /**
+     * Creates a money cell
+     *
+     * @param coloured true to colour the amount green or red by sign
+     */
     public MoneyTableCell(boolean coloured) {
         this.coloured = coloured;
 
@@ -41,10 +45,10 @@ public class MoneyTableCell<S> extends TableCell<S, Double> {
     /**
      * Called by JavaFX whenever this cell needs redrawing
      *
-     * Two rules that are easy to get wrong:
+     * <p>Two rules that are easy to get wrong:
      *
      *
-     *   Always call {super.updateItem} first. It does the
+     *   <p>Always call {super.updateItem} first. It does the
      *       internal bookkeeping and skipping it produces cells that show stale
      *       values after scrolling
      *

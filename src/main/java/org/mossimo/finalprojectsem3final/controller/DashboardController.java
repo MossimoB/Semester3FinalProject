@@ -33,7 +33,7 @@ import javafx.scene.layout.StackPane;
 /**
  * Controller for the main trading screen
  *
- * Connects the game to everything the player sees: the clock and speed
+ * <p>Connects the game to everything the player sees: the clock and speed
  * buttons, the summary bar, the market table, the six mini charts, the large
  * price chart and statistics for the selected company, the trade panel and the
  * news ticker. A {@link SimulationClock} calls {@link #refresh()} after every
@@ -326,12 +326,12 @@ public class DashboardController implements SceneManager.ScreenController {
         refresh();
     }
 
-    /** @return the company selected in the market table, or null */
+    /** {@return the company selected in the market table, or null} */
     public Stock getSelectedStock() {
         return marketTable.getSelectionModel().getSelectedItem();
     }
 
-    /** @return the clock that drives this screen */
+    /** {@return the clock that drives this screen} */
     public SimulationClock getClock() {
         return clock;
     }
