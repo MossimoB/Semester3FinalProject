@@ -3,6 +3,7 @@ package org.mossimo.finalprojectsem3final.controller;
 import org.mossimo.finalprojectsem3final.app.AppContext;
 import org.mossimo.finalprojectsem3final.app.SceneManager;
 import org.mossimo.finalprojectsem3final.app.ScreenId;
+import org.mossimo.finalprojectsem3final.ui.SoundPlayer;
 import org.mossimo.finalprojectsem3final.model.Difficulty;
 import org.mossimo.finalprojectsem3final.model.Game;
 import org.mossimo.finalprojectsem3final.model.Stock;
@@ -74,6 +75,8 @@ public class SplashController implements SceneManager.ScreenController {
 
     @FXML
     private void initialize() {
+        SoundPlayer.playMusic();
+
         backdrop.widthProperty().bind(root.widthProperty());
         backdrop.heightProperty().bind(root.heightProperty());
 

@@ -13,6 +13,7 @@ import org.mossimo.finalprojectsem3final.model.Transaction;
 import org.mossimo.finalprojectsem3final.persistence.HighScoreService;
 import org.mossimo.finalprojectsem3final.persistence.SaveGameService;
 import org.mossimo.finalprojectsem3final.ui.chart.PortfolioChartBuilder;
+import org.mossimo.finalprojectsem3final.ui.SoundPlayer;
 import org.mossimo.finalprojectsem3final.util.AchievementChecker;
 import org.mossimo.finalprojectsem3final.util.Formatters;
 import org.mossimo.finalprojectsem3final.util.HindsightCalculator;
@@ -65,6 +66,8 @@ public class ResultsController implements SceneManager.ScreenController {
     public void init(AppContext context) {
         this.context = context;
         this.game = context.requireGame();
+
+        SoundPlayer.playGameOver(game.getSimulation().hasWon());
 
         showVerdict();
         buildResultsGrid();

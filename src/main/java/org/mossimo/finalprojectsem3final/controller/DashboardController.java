@@ -10,6 +10,7 @@ import org.mossimo.finalprojectsem3final.model.Simulation;
 import org.mossimo.finalprojectsem3final.model.Stock;
 import org.mossimo.finalprojectsem3final.model.TradeResult;
 import org.mossimo.finalprojectsem3final.ui.ClockSpeed;
+import org.mossimo.finalprojectsem3final.ui.SoundPlayer;
 import org.mossimo.finalprojectsem3final.ui.MarketTableFactory;
 import org.mossimo.finalprojectsem3final.ui.MiniChartPanel;
 import org.mossimo.finalprojectsem3final.ui.SimulationClock;
@@ -111,6 +112,8 @@ public class DashboardController implements SceneManager.ScreenController {
      */
     @Override
     public void init(AppContext context) {
+        SoundPlayer.stopMusic();
+
         this.context = context;
         this.game = context.requireGame();
         this.simulation = game.getSimulation();

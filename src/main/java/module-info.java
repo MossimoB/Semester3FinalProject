@@ -1,6 +1,7 @@
 module org.mossimo.finalprojectsem3final {
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.media;
 
 
     opens org.mossimo.finalprojectsem3final to javafx.fxml;
