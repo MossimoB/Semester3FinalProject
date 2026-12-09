@@ -25,6 +25,12 @@ On the main menu, pick a difficulty and press **New Game**.
 Hard is not just slower. The wilder market makes a +100% run genuinely
 reachable — higher risk comes with higher reachable reward.
 
+### Daily Challenge
+
+**Daily Challenge** starts a game whose market is seeded from today's date, so
+everyone who plays on the same day gets the same prices. Tomorrow brings a new
+market. On the High Scores screen, tick **Today only** to see just today's runs.
+
 ---
 
 ## The dashboard
