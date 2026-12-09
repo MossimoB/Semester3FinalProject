@@ -282,6 +282,23 @@
   <div class="notes"><b>Justin says:</b> "I built the news, saving and loading, and the results screen. There are eight kinds of news, like Strong earnings or Market crash. Every hour there's a six percent chance of a headline, and one in five of those hit the whole market instead of one company. NewsTicker shows it in green for good news or red for bad news, then fades it out. SimulationState is just the four states of the game: ready, running, paused, finished. For saving, we wrote our own JSON writer and reader, with no outside library. The cool part is that the save file doesn't store any prices. It stores the seed and how many hours were played. When you load, we rebuild the market from the same seed and fast-forward that many hours, so you get the exact same prices and news. The results screen shows if you won, how you did against the market, and your best and worst sale."<br><b>If asked "why does that work?":</b> "Because the news uses the same random generator as the prices. Same seed, same random numbers, same everything."<br><b>If asked "what's JSON?":</b> "A simple text format for saving data, with names and values in curly brackets."</div>
 </section>
 
+<!-- 12 EXTRAS -->
+<section class="slide">
+  <span class="speaker chip j">Justin</span>
+  <div class="kicker">Going further</div>
+  <h2>We finished early, so we added extra features</h2>
+  <p class="muted" style="font-size:18px; margin:-8px 0 18px;">The base project was done ahead of time. Then we built five features that weren't required, each one with its own tests</p>
+  <div class="row" style="flex-wrap:wrap; gap:16px; align-content:flex-start;">
+    <div class="feat" style="flex:1 1 30%;"><h3>Pending orders</h3><p>Stop-loss and limit-buy orders that fill on their own when the price gets there, and can be cancelled<br><code>PendingOrder</code> · <code>OrderBook</code></p></div>
+    <div class="feat" style="flex:1 1 30%;"><h3>Daily challenge</h3><p>A market made from today's date, so everyone plays the same game that day<br><code>DailySeed</code></p></div>
+    <div class="feat" style="flex:1 1 30%;"><h3>Hindsight panel</h3><p>The results show what you'd have made by buying each company and just holding it<br><code>HindsightCalculator</code></p></div>
+    <div class="feat" style="flex:1 1 45%;"><h3>Light theme</h3><p>A light colour scheme with a checkbox in Settings<br><code>light.css</code></p></div>
+    <div class="feat" style="flex:1 1 45%;"><h3>CSV export</h3><p>Save your trade history from the portfolio screen as a spreadsheet file<br><code>CsvExporter</code></p></div>
+  </div>
+  <p class="muted" style="font-size:16px; margin-top:16px;">All five are in the finished app you just saw · 19 new tests · all 129 passing</p>
+  <div class="notes"><b>Justin says:</b> "We finished the main project early, so we decided to add some extra features that weren't required. There are five. Pending orders let you say 'sell if it drops to this price' or 'buy if it falls to this price', and the game does it for you. The daily challenge makes a market from today's date, so everyone gets the same game that day. The hindsight panel shows what you would have made if you just bought each company and held it. There's a light theme, and you can export your trades to a spreadsheet. Every one of them has its own tests, and all 129 tests pass. You saw the stop-loss, the CSV export and the hindsight panel in the demo."<br><b>If asked "how did you add them without breaking anything?":</b> "We built them on a separate branch first, ran all the tests, then merged them into main."</div>
+</section>
+
 <!-- 10 TESTING -->
 <section class="slide">
   <div class="kicker">Testing</div>
@@ -318,22 +335,6 @@
   <div class="notes"><b>Switch to the browser tab now.</b><br><b>Mossimo says:</b> "Every class and public method in our project has a Javadoc comment. We ran the javadoc tool to turn them into these web pages." <i>(Click the model package.)</i> "Here's the model package, with a short description of each class." <i>(Click Portfolio.)</i> "And here's the Portfolio class, with every method explained."<br>Then switch back to the slides.</div>
 </section>
 
-<!-- 12 EXTRAS -->
-<section class="slide">
-  <span class="speaker chip j">Justin</span>
-  <div class="kicker">Going further</div>
-  <h2>We finished early, so we added extra features</h2>
-  <p class="muted" style="font-size:18px; margin:-8px 0 18px;">The base project was done ahead of time. Then we built five features that weren't required, each one with its own tests</p>
-  <div class="row" style="flex-wrap:wrap; gap:16px; align-content:flex-start;">
-    <div class="feat" style="flex:1 1 30%;"><h3>Pending orders</h3><p>Stop-loss and limit-buy orders that fill on their own when the price gets there, and can be cancelled<br><code>PendingOrder</code> · <code>OrderBook</code></p></div>
-    <div class="feat" style="flex:1 1 30%;"><h3>Daily challenge</h3><p>A market made from today's date, so everyone plays the same game that day<br><code>DailySeed</code></p></div>
-    <div class="feat" style="flex:1 1 30%;"><h3>Hindsight panel</h3><p>The results show what you'd have made by buying each company and just holding it<br><code>HindsightCalculator</code></p></div>
-    <div class="feat" style="flex:1 1 45%;"><h3>Light theme</h3><p>A light colour scheme with a checkbox in Settings<br><code>light.css</code></p></div>
-    <div class="feat" style="flex:1 1 45%;"><h3>CSV export</h3><p>Save your trade history from the portfolio screen as a spreadsheet file<br><code>CsvExporter</code></p></div>
-  </div>
-  <p class="muted" style="font-size:16px; margin-top:16px;">All five are in the finished app you just saw · 19 new tests · all 129 passing</p>
-  <div class="notes"><b>Justin says:</b> "We finished the main project early, so we decided to add some extra features that weren't required. There are five. Pending orders let you say 'sell if it drops to this price' or 'buy if it falls to this price', and the game does it for you. The daily challenge makes a market from today's date, so everyone gets the same game that day. The hindsight panel shows what you would have made if you just bought each company and held it. There's a light theme, and you can export your trades to a spreadsheet. Every one of them has its own tests, and all 129 tests pass. You saw the stop-loss, the CSV export and the hindsight panel in the demo."<br><b>If asked "how did you add them without breaking anything?":</b> "We built them on a separate branch first, ran all the tests, then merged them into main."</div>
-</section>
 
 <!-- 13 CHALLENGES -->
 <section class="slide">
