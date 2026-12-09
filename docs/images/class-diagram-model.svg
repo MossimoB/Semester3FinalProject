@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1275 775" width="1275" height="775" font-family="Consolas, 'Courier New', monospace">
+<title>StockSim model class diagram</title>
+<rect width="1275" height="775" fill="#ffffff"/>
+<rect x="480" y="20" width="280" height="94" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="620.0" y="37" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">Game</text>
+<line x1="480" y1="44" x2="760" y2="44" stroke="#1f3b66" stroke-width="1"/>
+<text x="488" y="60" font-size="11" fill="#222">+create(GameConfig): Game</text>
+<text x="488" y="75" font-size="11" fill="#222">+newGame(Difficulty): Game</text>
+<text x="488" y="90" font-size="11" fill="#222">+seeded(Difficulty, long): Game</text>
+<text x="488" y="105" font-size="11" fill="#222">+restart(): Game</text>
+<rect x="20" y="210" width="193" height="109" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="116.5" y="227" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">GameConfig</text>
+<line x1="20" y1="234" x2="213" y2="234" stroke="#1f3b66" stroke-width="1"/>
+<text x="28" y="250" font-size="11" fill="#222">-difficulty: Difficulty</text>
+<text x="28" y="265" font-size="11" fill="#222">-totalDays: int</text>
+<text x="28" y="280" font-size="11" fill="#222">-seed: long</text>
+<text x="28" y="295" font-size="11" fill="#222">-eventsEnabled: boolean</text>
+<text x="28" y="310" font-size="11" fill="#222">+getTotalTicks(): int</text>
+<rect x="225" y="210" width="193" height="124" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="321.5" y="227" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">Simulation</text>
+<line x1="225" y1="234" x2="418" y2="234" stroke="#1f3b66" stroke-width="1"/>
+<text x="233" y="250" font-size="11" fill="#222">-currentDay, currentHour</text>
+<text x="233" y="265" font-size="11" fill="#222">-state: SimulationState</text>
+<text x="233" y="280" font-size="11" fill="#222">+tick(): boolean</text>
+<text x="233" y="295" font-size="11" fill="#222">+togglePause()</text>
+<text x="233" y="310" font-size="11" fill="#222">+hasWon(): boolean</text>
+<text x="233" y="325" font-size="11" fill="#222">+beatTheMarket(): boolean</text>
+<rect x="430" y="210" width="193" height="92" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="526.5" y="225" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;util&#187;</text>
+<text x="526.5" y="240" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">EventGenerator</text>
+<line x1="430" y1="247" x2="623" y2="247" stroke="#1f3b66" stroke-width="1"/>
+<text x="438" y="263" font-size="11" fill="#222">-history: List&lt;NewsEvent&gt;</text>
+<text x="438" y="278" font-size="11" fill="#222">+maybeGenerate(Market,</text>
+<text x="438" y="293" font-size="11" fill="#222">   day, hour): NewsEvent</text>
+<rect x="635" y="210" width="193" height="107" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="731.5" y="225" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;util&#187;</text>
+<text x="731.5" y="240" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">PriceGenerator</text>
+<line x1="635" y1="247" x2="828" y2="247" stroke="#1f3b66" stroke-width="1"/>
+<text x="643" y="263" font-size="11" fill="#222">-random: Random (seeded)</text>
+<text x="643" y="278" font-size="11" fill="#222">+tick(Stock): double</text>
+<text x="643" y="293" font-size="11" fill="#222">+applyShock(Stock, %)</text>
+<text x="643" y="308" font-size="11" fill="#222">+rollChance(p): boolean</text>
+<rect x="840" y="210" width="193" height="94" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="936.5" y="227" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">Market</text>
+<line x1="840" y1="234" x2="1033" y2="234" stroke="#1f3b66" stroke-width="1"/>
+<text x="848" y="250" font-size="11" fill="#222">-stocks: List&lt;Stock&gt;</text>
+<text x="848" y="265" font-size="11" fill="#222">+tick()</text>
+<text x="848" y="280" font-size="11" fill="#222">+findBySymbol(String)</text>
+<text x="848" y="295" font-size="11" fill="#222">+getMarketIndex(): double</text>
+<rect x="1045" y="210" width="193" height="124" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="1141.5" y="227" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">Portfolio</text>
+<line x1="1045" y1="234" x2="1238" y2="234" stroke="#1f3b66" stroke-width="1"/>
+<text x="1053" y="250" font-size="11" fill="#222">-cash: double</text>
+<text x="1053" y="265" font-size="11" fill="#222">-holdings: Map</text>
+<text x="1053" y="280" font-size="11" fill="#222">-transactions: List</text>
+<text x="1053" y="295" font-size="11" fill="#222">+buy(Stock, qty, d, h)</text>
+<text x="1053" y="310" font-size="11" fill="#222">+sell(Stock, qty, d, h)</text>
+<text x="1053" y="325" font-size="11" fill="#222">+getTotalValue(): double</text>
+<rect x="20" y="430" width="193" height="92" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="116.5" y="445" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;enum&#187;</text>
+<text x="116.5" y="460" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">Difficulty</text>
+<line x1="20" y1="467" x2="213" y2="467" stroke="#1f3b66" stroke-width="1"/>
+<text x="28" y="483" font-size="11" fill="#222">EASY, NORMAL, HARD</text>
+<text x="28" y="498" font-size="11" fill="#222">+getTargetValue()</text>
+<text x="28" y="513" font-size="11" fill="#222">+getVolatilityMultiplier()</text>
+<rect x="225" y="430" width="193" height="92" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="321.5" y="445" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;enum&#187;</text>
+<text x="321.5" y="460" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">SimulationState</text>
+<line x1="225" y1="467" x2="418" y2="467" stroke="#1f3b66" stroke-width="1"/>
+<text x="233" y="483" font-size="11" fill="#222">NOT_STARTED, RUNNING,</text>
+<text x="233" y="498" font-size="11" fill="#222">PAUSED, FINISHED</text>
+<text x="233" y="513" font-size="11" fill="#222">+canTrade(): boolean</text>
+<rect x="430" y="430" width="193" height="79" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="526.5" y="447" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">NewsEvent</text>
+<line x1="430" y1="454" x2="623" y2="454" stroke="#1f3b66" stroke-width="1"/>
+<text x="438" y="470" font-size="11" fill="#222">-type: EventType</text>
+<text x="438" y="485" font-size="11" fill="#222">-percentChange: double</text>
+<text x="438" y="500" font-size="11" fill="#222">+getHeadline(): String</text>
+<rect x="635" y="430" width="193" height="92" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="731.5" y="445" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;enum&#187;</text>
+<text x="731.5" y="460" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">EventType</text>
+<line x1="635" y1="467" x2="828" y2="467" stroke="#1f3b66" stroke-width="1"/>
+<text x="643" y="483" font-size="11" fill="#222">PRODUCT_LAUNCH ...</text>
+<text x="643" y="498" font-size="11" fill="#222">MARKET_CRASH</text>
+<text x="643" y="513" font-size="11" fill="#222">-minPercent, maxPercent</text>
+<rect x="840" y="430" width="193" height="94" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="936.5" y="447" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">Stock</text>
+<line x1="840" y1="454" x2="1033" y2="454" stroke="#1f3b66" stroke-width="1"/>
+<text x="848" y="470" font-size="11" fill="#222">-symbol, companyName</text>
+<text x="848" y="485" font-size="11" fill="#222">-volatility, trend</text>
+<text x="848" y="500" font-size="11" fill="#222">-priceHistory: List</text>
+<text x="848" y="515" font-size="11" fill="#222">+getCurrentPrice()</text>
+<rect x="1045" y="430" width="193" height="94" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="1141.5" y="447" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">Holding</text>
+<line x1="1045" y1="454" x2="1238" y2="454" stroke="#1f3b66" stroke-width="1"/>
+<text x="1053" y="470" font-size="11" fill="#222">-shares: int</text>
+<text x="1053" y="485" font-size="11" fill="#222">-averageCost: double</text>
+<text x="1053" y="500" font-size="11" fill="#222">+addShares(qty, price)</text>
+<text x="1053" y="515" font-size="11" fill="#222">+getProfitLoss()</text>
+<rect x="1045" y="600" width="193" height="94" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="1141.5" y="617" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">Transaction</text>
+<line x1="1045" y1="624" x2="1238" y2="624" stroke="#1f3b66" stroke-width="1"/>
+<text x="1053" y="640" font-size="11" fill="#222">-type: BUY | SELL</text>
+<text x="1053" y="655" font-size="11" fill="#222">-shares, pricePerShare</text>
+<text x="1053" y="670" font-size="11" fill="#222">-realisedProfit</text>
+<text x="1053" y="685" font-size="11" fill="#222">(immutable)</text>
+<rect x="840" y="600" width="193" height="94" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="936.5" y="617" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">TradeResult</text>
+<line x1="840" y1="624" x2="1033" y2="624" stroke="#1f3b66" stroke-width="1"/>
+<text x="848" y="640" font-size="11" fill="#222">-successful: boolean</text>
+<text x="848" y="655" font-size="11" fill="#222">-failure: Failure</text>
+<text x="848" y="670" font-size="11" fill="#222">-message: String</text>
+<text x="848" y="685" font-size="11" fill="#222">-transaction</text>
+<rect x="430" y="600" width="193" height="79" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="526.5" y="617" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">HighScore</text>
+<line x1="430" y1="624" x2="623" y2="624" stroke="#1f3b66" stroke-width="1"/>
+<text x="438" y="640" font-size="11" fill="#222">-finalValue, returnPercent</text>
+<text x="438" y="655" font-size="11" fill="#222">-marketReturnPercent</text>
+<text x="438" y="670" font-size="11" fill="#222">+from(Game): HighScore</text>
+<rect x="225" y="600" width="193" height="92" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="321.5" y="615" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;enum&#187;</text>
+<text x="321.5" y="630" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">Achievement</text>
+<line x1="225" y1="637" x2="418" y2="637" stroke="#1f3b66" stroke-width="1"/>
+<text x="233" y="653" font-size="11" fill="#222">TARGET_REACHED ...</text>
+<text x="233" y="668" font-size="11" fill="#222">PAPER_HANDS</text>
+<text x="233" y="683" font-size="11" fill="#222">(12 constants)</text>
+<rect x="20" y="600" width="193" height="77" rx="4" fill="#eef4ff" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="116.5" y="615" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;util&#187;</text>
+<text x="116.5" y="630" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">AchievementChecker</text>
+<line x1="20" y1="637" x2="213" y2="637" stroke="#1f3b66" stroke-width="1"/>
+<text x="28" y="653" font-size="11" fill="#222">+check(Game):</text>
+<text x="28" y="668" font-size="11" fill="#222">   Set&lt;Achievement&gt;</text>
+<polygon points="620.0,114 615.0,122 620.0,130 625.0,122" fill="#333"/>
+<line x1="620.0" y1="130" x2="620.0" y2="162.0" stroke="#333" stroke-width="1.2"/>
+<line x1="116.5" y1="162.0" x2="1141.5" y2="162.0" stroke="#333" stroke-width="1.2"/>
+<line x1="116.5" y1="162.0" x2="116.5" y2="210" stroke="#333" stroke-width="1.2"/>
+<polygon points="116.5,210 111.5,201 121.5,201" fill="#333"/>
+<line x1="321.5" y1="162.0" x2="321.5" y2="210" stroke="#333" stroke-width="1.2"/>
+<polygon points="321.5,210 316.5,201 326.5,201" fill="#333"/>
+<line x1="526.5" y1="162.0" x2="526.5" y2="210" stroke="#333" stroke-width="1.2"/>
+<polygon points="526.5,210 521.5,201 531.5,201" fill="#333"/>
+<line x1="731.5" y1="162.0" x2="731.5" y2="210" stroke="#333" stroke-width="1.2"/>
+<polygon points="731.5,210 726.5,201 736.5,201" fill="#333"/>
+<line x1="936.5" y1="162.0" x2="936.5" y2="210" stroke="#333" stroke-width="1.2"/>
+<polygon points="936.5,210 931.5,201 941.5,201" fill="#333"/>
+<line x1="1141.5" y1="162.0" x2="1141.5" y2="210" stroke="#333" stroke-width="1.2"/>
+<polygon points="1141.5,210 1136.5,201 1146.5,201" fill="#333"/>
+<text x="630.0" y="156.0" font-size="10" fill="#444">owns (built by Game.create)</text>
+<polyline points="116.5,319 116.5,374.5 116.5,374.5 116.5,430" fill="none" stroke="#333" stroke-width="1.2"/>
+<polygon points="116.5,430 111.5,421 121.5,421" fill="#333" stroke="#333"/>
+<polyline points="321.5,334 321.5,382.0 321.5,382.0 321.5,430" fill="none" stroke="#333" stroke-width="1.2"/>
+<polygon points="321.5,430 316.5,421 326.5,421" fill="#333" stroke="#333"/>
+<polyline points="526.5,302 526.5,366.0 526.5,366.0 526.5,430" fill="none" stroke="#333" stroke-width="1.2"/>
+<polygon points="526.5,430 521.5,421 531.5,421" fill="#333" stroke="#333"/>
+<text x="532.5" y="418" font-size="10" fill="#444">creates</text>
+<polyline points="936.5,304 936.5,367.0 936.5,367.0 936.5,430" fill="none" stroke="#333" stroke-width="1.2"/>
+<polygon points="936.5,304 931.5,312 936.5,320 941.5,312" fill="#333"/>
+<polygon points="936.5,430 931.5,421 941.5,421" fill="#333" stroke="#333"/>
+<text x="942.5" y="418" font-size="10" fill="#444">6</text>
+<polyline points="1141.5,334 1141.5,382.0 1141.5,382.0 1141.5,430" fill="none" stroke="#333" stroke-width="1.2"/>
+<polygon points="1141.5,334 1136.5,342 1141.5,350 1146.5,342" fill="#333"/>
+<polygon points="1141.5,430 1136.5,421 1146.5,421" fill="#333" stroke="#333"/>
+<text x="1147.5" y="418" font-size="10" fill="#444">0..6</text>
+<line x1="623" y1="446.0" x2="635" y2="446.0" stroke="#333" stroke-width="1.2"/>
+<polygon points="635,446.0 626,441.0 626,451.0" fill="#333" stroke="#333"/>
+<line x1="1045" y1="446.0" x2="1033" y2="446.0" stroke="#333" stroke-width="1.2"/>
+<polygon points="1033,446.0 1042,441.0 1042,451.0" fill="#333" stroke="#333"/>
+<polyline points="1238,250 1250,250 1250,620 1238,620" fill="none" stroke="#333" stroke-width="1.2"/>
+<polygon points="1238,620 1247,615 1247,625" fill="#333"/>
+<text x="1180" y="594" font-size="10" fill="#444">0..* kept</text>
+<line x1="1033" y1="616.0" x2="1045" y2="616.0" stroke="#333" stroke-width="1.2"/>
+<polygon points="1045,616.0 1036,611.0 1036,621.0" fill="#333" stroke="#333"/>
+<line x1="213" y1="622.5" x2="225" y2="622.5" stroke="#333" stroke-width="1.2" stroke-dasharray="5,4"/>
+<polygon points="225,622.5 216,617.5 216,627.5" fill="#fff" stroke="#333"/>
+<line x1="623" y1="282" x2="635" y2="297" stroke="#333" stroke-width="1.2" stroke-dasharray="5,4"/>
+<polygon points="635,297 626,292 626,302" fill="#fff" stroke="#333"/>
+<line x1="840" y1="284" x2="828" y2="297" stroke="#333" stroke-width="1.2" stroke-dasharray="5,4"/>
+<polygon points="828,297 837,292 837,302" fill="#fff" stroke="#333"/>
+<text x="731.5" y="331" text-anchor="middle" font-size="10" fill="#444">shared seeded randomness</text>
+<text x="20" y="760" font-size="11" fill="#333">Legend:  &#9670;&#8212;&#9654; owns    &#8212;&#9654; uses / refers to    - - &#9655; depends on    &#171;enum&#187; &#171;util&#187; stereotypes.  + public  - private</text>
+</svg>
