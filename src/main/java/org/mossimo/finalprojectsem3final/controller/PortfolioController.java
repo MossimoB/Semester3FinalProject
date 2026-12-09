@@ -7,11 +7,13 @@ import org.mossimo.finalprojectsem3final.model.Game;
 import org.mossimo.finalprojectsem3final.model.Holding;
 import org.mossimo.finalprojectsem3final.model.Portfolio;
 import org.mossimo.finalprojectsem3final.model.Transaction;
+import org.mossimo.finalprojectsem3final.ui.Dialogs;
 import org.mossimo.finalprojectsem3final.ui.HoldingRow;
 import org.mossimo.finalprojectsem3final.ui.SummaryBar;
 import org.mossimo.finalprojectsem3final.ui.TransactionRow;
 import org.mossimo.finalprojectsem3final.ui.cell.MoneyTableCell;
 import org.mossimo.finalprojectsem3final.ui.cell.PercentTableCell;
+import org.mossimo.finalprojectsem3final.util.CsvExporter;
 import org.mossimo.finalprojectsem3final.util.Formatters;
 
 import javafx.beans.property.SimpleObjectProperty;
@@ -25,7 +27,12 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
+import javafx.stage.Window;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -312,6 +319,31 @@ public class PortfolioController implements SceneManager.ScreenController {
     /*
     NAVIGATION
      */
+
+    @FXML
+    private void onExportCsv() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Export trades");
+        chooser.setInitialFileName("stocksim-trades.csv");
+        chooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("CSV files", "*.csv"));
+
+        File file = chooser.showSaveDialog(window());
+        if (file == null) {
+            return;
+        }
+
+        try {
+            Files.writeString(file.toPath(),
+                    CsvExporter.toCsv(game.getPortfolio().getTransactions()));
+        } catch (IOException e) {
+            Dialogs.error(window(), "Could not export", e.getMessage());
+        }
+    }
+
+    private Window window() {
+        return historyTable.getScene() == null ? null : historyTable.getScene().getWindow();
+    }
 
     @FXML
     private void onBack() {

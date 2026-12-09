@@ -26,6 +26,7 @@
 
                 <Region HBox.hgrow="ALWAYS"/>
 
+                <Button text="Export CSV" onAction="#onExportCsv"/>
                 <Button text="Back to market" onAction="#onBack" styleClass="button-primary"/>
                 <Button text="Menu" onAction="#onMenu" styleClass="button-ghost"/>
             </HBox>
