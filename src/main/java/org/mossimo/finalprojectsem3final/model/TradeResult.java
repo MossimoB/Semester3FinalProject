@@ -1,5 +1,13 @@
 package org.mossimo.finalprojectsem3final.model;
 
+/**
+ * The outcome of a buy or sell: either the completed transaction or the reason
+ * it was refused
+ *
+ * Trades never throw exceptions for normal mistakes like not having enough
+ * cash. They return one of these instead, so the interface can show the
+ * message directly
+ */
 public class TradeResult {
 
     /** Why a trade was rejected */
@@ -44,23 +52,39 @@ public class TradeResult {
             convenience builders for the four rejection cases - messages player gets
      */
 
+    /**
+     * @param requested the quantity the player typed
+     * @return a rejection explaining that at least one share is needed
+     */
     public static TradeResult invalidQuantity(int requested) {
         return rejected(Failure.INVALID_QUANTITY,
                 String.format("Enter a quantity of at least 1. You asked for %d.", requested));
     }
 
+    /**
+     * @param cost          what the trade would cost
+     * @param cashAvailable what the player has
+     * @return a rejection that shows both amounts
+     */
     public static TradeResult insufficientFunds(double cost, double cashAvailable) {
         return rejected(Failure.INSUFFICIENT_FUNDS,
                 String.format("Not enough cash. That costs $%,.2f and you have $%,.2f.",
                         cost, cashAvailable));
     }
 
+    /**
+     * @param requested shares the player tried to sell
+     * @param owned     shares the player actually has
+     * @param symbol    the company's ticker
+     * @return a rejection that shows both counts
+     */
     public static TradeResult insufficientShares(int requested, int owned, String symbol) {
         return rejected(Failure.INSUFFICIENT_SHARES,
                 String.format("You tried to sell %d shares of %s but you only own %d.",
                         requested, symbol, owned));
     }
 
+    /** @return a rejection for trades attempted after the game has ended */
     public static TradeResult marketClosed() {
         return rejected(Failure.MARKET_CLOSED,
                 "The simulation has finished. The market is closed.");

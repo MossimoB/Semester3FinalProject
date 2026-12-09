@@ -16,6 +16,7 @@ package org.mossimo.finalprojectsem3final.model;
  */
 public enum Difficulty {
 
+    /** Start $10,000, target $13,000, calmer market */
     EASY("Easy",
             10_000.00,
             13_000.00,
@@ -23,6 +24,7 @@ public enum Difficulty {
             10,
             "A calm market and a modest goal. Good for learning the controls."),
 
+    /** Start $10,000, target $15,000, standard market */
     NORMAL("Normal",
             10_000.00,
             15_000.00,
@@ -30,6 +32,7 @@ public enum Difficulty {
             10,
             "The standard game. Reach $15,000 in ten trading days."),
 
+    /** Start $10,000, target $20,000, wilder market */
     HARD("Hard",
             10_000.00,
             20_000.00,
@@ -77,26 +80,32 @@ public enum Difficulty {
         return (targetValue - startingCash) / startingCash * 100.0;
     }
 
+    /** @return the name shown in the dropdown */
     public String getDisplayName() {
         return displayName;
     }
 
+    /** @return the cash the player starts with */
     public double getStartingCash() {
         return startingCash;
     }
 
+    /** @return the total value needed to win */
     public double getTargetValue() {
         return targetValue;
     }
 
+    /** @return how much every company's volatility is scaled by */
     public double getVolatilityMultiplier() {
         return volatilityMultiplier;
     }
 
+    /** @return how many trading days the game lasts */
     public int getTotalDays() {
         return totalDays;
     }
 
+    /** @return one sentence describing the level, shown under the dropdown */
     public String getDescription() {
         return description;
     }

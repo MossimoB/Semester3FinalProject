@@ -28,6 +28,11 @@ public class Holding {
     /** The weighted average price paid per share. See the header. */
     private double averageCost;
 
+    /**
+     * Creates an empty position. Shares are added with {@link #addShares}
+     *
+     * @param stock the company held
+     */
     public Holding(Stock stock) {
         this.stock = stock;
         this.shares = 0;
@@ -147,18 +152,22 @@ public class Holding {
     /*
             getters
      */
+    /** @return the company held */
     public Stock getStock() {
         return stock;
     }
 
+    /** @return the company's ticker */
     public String getSymbol() {
         return stock.getSymbol();
     }
 
+    /** @return how many shares are held */
     public int getShares() {
         return shares;
     }
 
+    /** @return the weighted average price paid per share */
     public double getAverageCost() {
         return averageCost;
     }

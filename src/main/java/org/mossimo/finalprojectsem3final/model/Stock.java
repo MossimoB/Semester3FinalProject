@@ -190,38 +190,47 @@ public class Stock {
     /*
             getters
      */
+    /** @return the three-letter ticker, for example NVT */
     public String getSymbol() {
         return symbol;
     }
 
+    /** @return the full company name */
     public String getCompanyName() {
         return companyName;
     }
 
+    /** @return the company's industry */
     public String getIndustry() {
         return industry;
     }
 
+    /** @return a one-line description shown on the dashboard */
     public String getDescription() {
         return description;
     }
 
+    /** @return the price at the start of the game */
     public double getStartingPrice() {
         return startingPrice;
     }
 
+    /** @return how much the price swings each hour, as a fraction */
     public double getVolatility() {
         return volatility;
     }
 
+    /** @return the average hourly drift, as a fraction */
     public double getTrend() {
         return trend;
     }
 
+    /** @return the latest price */
     public double getCurrentPrice() {
         return currentPrice;
     }
 
+    /** @return the price one hour ago */
     public double getPreviousPrice() {
         return previousPrice;
     }

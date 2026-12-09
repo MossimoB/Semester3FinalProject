@@ -15,6 +15,11 @@ public class Market {
     /** Shared source of randomness */
     private final PriceGenerator priceGenerator;
 
+    /**
+     * Creates an empty market. Use {@link #createDefaultMarket} for the six standard companies
+     *
+     * @param priceGenerator the random source used to move prices
+     */
     public Market(PriceGenerator priceGenerator) {
         this.priceGenerator = priceGenerator;
     }
@@ -92,6 +97,7 @@ public class Market {
         return market;
     }
 
+    /** @param stock a company to add to the board */
     public void addStock(Stock stock) {
         stocks.add(stock);
     }
@@ -179,6 +185,7 @@ public class Market {
         return stocks.size();
     }
 
+    /** @return the random source that moves prices */
     public PriceGenerator getPriceGenerator() {
         return priceGenerator;
     }

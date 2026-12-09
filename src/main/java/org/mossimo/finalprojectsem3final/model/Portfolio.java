@@ -18,6 +18,7 @@ public class Portfolio {
     /** Every completed trade, oldest first */
     private final List<Transaction> transactions = new ArrayList<>();
 
+    /** @param startingCash the cash the player starts with */
     public Portfolio(double startingCash) {
         this.startingCash = startingCash;
         this.cash = startingCash;
@@ -168,6 +169,10 @@ public class Portfolio {
     /*
             access
      */
+    /**
+     * @param symbol a ticker
+     * @return the position in that company, or null if none is held
+     */
     public Holding getHolding(String symbol) {
         return holdings.get(symbol);
     }
@@ -187,10 +192,12 @@ public class Portfolio {
         return transactions.size();
     }
 
+    /** @return cash not invested */
     public double getCash() {
         return cash;
     }
 
+    /** @return the cash the player started with */
     public double getStartingCash() {
         return startingCash;
     }

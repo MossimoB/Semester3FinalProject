@@ -18,7 +18,7 @@ package org.mossimo.finalprojectsem3final.model;
  */
 public class Transaction {
 
-    /* Which direction the trade went */
+    /** Which direction the trade went */
     public enum Type {
         BUY, SELL
     }
@@ -145,34 +145,42 @@ public class Transaction {
     /*
             getters - no setters because this object never changes
      */
+    /** @return BUY or SELL */
     public Type getType() {
         return type;
     }
 
+    /** @return the company's ticker */
     public String getSymbol() {
         return symbol;
     }
 
+    /** @return the full company name */
     public String getCompanyName() {
         return companyName;
     }
 
+    /** @return shares traded, always positive */
     public int getShares() {
         return shares;
     }
 
+    /** @return the price per share in dollars */
     public double getPricePerShare() {
         return pricePerShare;
     }
 
+    /** @return the day the trade happened */
     public int getSimulationDay() {
         return simulationDay;
     }
 
+    /** @return the hour the trade happened */
     public int getSimulationHour() {
         return simulationHour;
     }
 
+    /** @return profit locked in by a sale, 0 for a purchase */
     public double getRealisedProfit() {
         return realisedProfit;
     }
