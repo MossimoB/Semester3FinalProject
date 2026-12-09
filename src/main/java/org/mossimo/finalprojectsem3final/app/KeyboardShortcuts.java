@@ -108,8 +108,12 @@ public final class KeyboardShortcuts {
 
     /** Actions that only make sense on some screens */
     public enum ScreenAction {
-        /** Space, S and Ctrl+S */
-        PLAY_PAUSE, SPEED, SAVE
+        /** Space starts or pauses the clock */
+        PLAY_PAUSE,
+        /** S changes the clock speed */
+        SPEED,
+        /** Ctrl+S saves the game */
+        SAVE
     }
 
     private static final Map<ScreenAction, Runnable> SCREEN_ACTIONS =

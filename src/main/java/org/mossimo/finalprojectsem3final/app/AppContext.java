@@ -50,10 +50,16 @@ public class AppContext {
         return currentGame;
     }
 
+    /** {@return true if the light theme is turned on} */
     public boolean isLightTheme() {
         return lightTheme;
     }
 
+    /**
+     * Turns the light theme on or off
+     *
+     * @param lightTheme true for the light theme, false for the dark theme
+     */
     public void setLightTheme(boolean lightTheme) {
         this.lightTheme = lightTheme;
     }
