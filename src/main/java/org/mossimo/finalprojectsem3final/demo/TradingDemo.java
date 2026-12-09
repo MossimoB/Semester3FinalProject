@@ -10,7 +10,7 @@ import org.mossimo.finalprojectsem3final.util.PriceGenerator;
 /**
  * Runs a ten-day game with a robot player, and prints what it did.
  *
- * The strategy is deliberately naive: buy the cheapest thing that looks like
+ * <p>The strategy is deliberately naive: buy the cheapest thing that looks like
  * it is recovering, sell anything up 15% or down 10%. It is not meant to be
  * good. It is meant to BUY and SELL hundreds of times so we can see the numbers move
  */
@@ -26,6 +26,11 @@ public class TradingDemo {
     private static final double TAKE_PROFIT_PERCENT = 15.0;
     private static final double STOP_LOSS_PERCENT = -10.0;
 
+    /**
+     * Runs the demo
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
 
         PriceGenerator generator = new PriceGenerator(SEED);

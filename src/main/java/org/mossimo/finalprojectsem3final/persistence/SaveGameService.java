@@ -15,28 +15,56 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
+/**
+ * Saves and loads a game in progress as JSON
+ *
+ * <p>The market is not stored. Only the seed and the number of hours played are
+ * saved, and loading rebuilds the market by replaying those hours from the
+ * same seed, which reproduces every price exactly. Cash, holdings and trades
+ * came from the player, so those are stored directly
+ */
 public class SaveGameService {
+    /** Bumped whenever the file layout changes, so an older game can refuse a newer file */
     public static final int SAVE_FORMAT_VERSION = 1;
 
     private final Path saveFile;
 
+    /** Uses the default file, {@code ~/.stocksim/savegame.json} */
     public SaveGameService() {
         this(defaultSaveDirectory().resolve("savegame.json"));
     }
 
+    /**
+     * Uses a specific save file
+     *
+     * @param saveFile where to read and write, used by tests to point at a temporary file
+     */
     public SaveGameService(Path saveFile) {
         this.saveFile = saveFile;
     }
 
+    /** {@return the {@code .stocksim} folder in the user's home directory} */
     public static Path defaultSaveDirectory() {
         return Path.of(System.getProperty("user.home"), ".stocksim");
     }
 
+    /**
+     * Writes the game to the save file, creating the folder if needed
+     *
+     * @param game the game to save
+     * @throws IOException if the file cannot be written
+     */
     public void save(Game game) throws IOException {
         Files.createDirectories(saveFile.getParent());
         Files.writeString(saveFile, toJson(game));
     }
 
+    /**
+      * Turns a game into save file text
+      *
+     * @param game the game to describe
+     * @return the save file contents
+     */
     public String toJson(Game game) {
         GameConfig config = game.getConfig();
         Simulation simulation = game.getSimulation();
@@ -100,14 +128,30 @@ public class SaveGameService {
         return writer.toString();
     }
 
+    /** {@return true if there is a save file to load} */
     public boolean saveExists() {
         return Files.isRegularFile(saveFile);
     }
 
+    /**
+     * Reads the save file and rebuilds the game
+     *
+     * @return the restored game, paused
+     * @throws IOException if the file cannot be read
+     */
     public Game load() throws IOException {
         return fromJson(Files.readString(saveFile));
     }
 
+    /**
+     * Rebuilds a game from save file text: recreates the market from the seed,
+     * replays the saved number of hours, then restores cash, holdings, trades and
+     * the clock. A game saved while running comes back paused
+     *
+     * @param json the save file contents
+     * @return the restored game
+     * @throws IllegalStateException if the file was written by a newer version
+     */
     public Game fromJson(String json) {
         Map<String, Object> root = JsonParser.parseObject(json);
 
@@ -193,10 +237,16 @@ public class SaveGameService {
         return game;
     }
 
+    /**
+     * Removes the save file, called when a game finishes
+     *
+     * @throws IOException if the file exists but cannot be deleted
+     */
     public void delete() throws IOException {
         Files.deleteIfExists(saveFile);
     }
 
+    /** {@return the file this service reads and writes} */
     public Path getSaveFile() {
         return saveFile;
     }

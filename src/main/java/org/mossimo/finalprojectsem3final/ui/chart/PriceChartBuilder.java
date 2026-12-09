@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * Owns the price chart for the currently selected company
  *
- * Draws two lines: the actual price, and a moving average that smooths out
+ * <p>Draws two lines: the actual price, and a moving average that smooths out
  * hour-to-hour noise so the trend is visible
  */
 public class PriceChartBuilder {
@@ -29,6 +29,7 @@ public class PriceChartBuilder {
     /** The company currently drawn so we know when the selection changed */
     private String currentSymbol;
 
+    /** Creates the empty chart and its axes */
     public PriceChartBuilder() {
 
         xAxis = new NumberAxis();

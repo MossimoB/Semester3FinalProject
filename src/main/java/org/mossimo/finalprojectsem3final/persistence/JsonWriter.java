@@ -1,5 +1,13 @@
 package org.mossimo.finalprojectsem3final.persistence;
 
+/**
+ * Builds JSON text one piece at a time with chained calls, adding commas and
+ * indentation automatically
+ *
+ * <pre>
+ * new JsonWriter().beginObject().field("cash", 9500.0).endObject().toString()
+ * </pre>
+ */
 public class JsonWriter {
     private final StringBuilder out = new StringBuilder();
 
@@ -9,14 +17,25 @@ public class JsonWriter {
 
     private final boolean pretty;
 
+    /** Creates a writer that produces indented, human-readable output */
     public JsonWriter() {
         this(true);
     }
 
+    /**
+     * Creates a writer with a chosen layout
+     *
+     * @param pretty true for indented output, false for a single line
+     */
     public JsonWriter(boolean pretty) {
         this.pretty = pretty;
     }
 
+    /**
+     * Opens a JSON object
+     *
+     * @return this writer, for chaining
+     */
     public JsonWriter beginObject() {
         separate();
         out.append('{');
@@ -25,6 +44,11 @@ public class JsonWriter {
         return this;
     }
 
+    /**
+     * Closes the current JSON object
+     *
+     * @return this writer, for chaining
+     */
     public JsonWriter endObject() {
         depth--;
         newlineAndIndent();
@@ -33,6 +57,11 @@ public class JsonWriter {
         return this;
     }
 
+    /**
+     * Opens a JSON array
+     *
+     * @return this writer, for chaining
+     */
     public JsonWriter beginArray() {
         separate();
         out.append('[');
@@ -41,6 +70,11 @@ public class JsonWriter {
         return this;
     }
 
+    /**
+     * Closes the current JSON array
+     *
+     * @return this writer, for chaining
+     */
     public JsonWriter endArray() {
         depth--;
         newlineAndIndent();
@@ -49,6 +83,12 @@ public class JsonWriter {
         return this;
     }
 
+    /**
+     * Writes a field name. The next value written becomes that field's value
+     *
+     * @param fieldName the field name, escaped automatically
+     * @return this writer, for chaining
+     */
     public JsonWriter name(String fieldName) {
         separate();
         out.append('"').append(escape(fieldName)).append('"').append(':');
@@ -60,36 +100,77 @@ public class JsonWriter {
         return this;
     }
 
+    /**
+      * Writes a text field
+      *
+     * @param fieldName the field name
+     * @param value     the text value, or null
+     * @return this writer, for chaining
+     */
     public JsonWriter field(String fieldName, String value) {
         name(fieldName);
         value(value);
         return this;
     }
 
+    /**
+      * Writes a decimal number field
+      *
+     * @param fieldName the field name
+     * @param value     the number
+     * @return this writer, for chaining
+     */
     public JsonWriter field(String fieldName, double value) {
         name(fieldName);
         value(value);
         return this;
     }
 
+    /**
+      * Writes a whole number field
+      *
+     * @param fieldName the field name
+     * @param value     the number
+     * @return this writer, for chaining
+     */
     public JsonWriter field(String fieldName, long value) {
         name(fieldName);
         value(value);
         return this;
     }
 
+    /**
+      * Writes a whole number field
+      *
+     * @param fieldName the field name
+     * @param value     the number
+     * @return this writer, for chaining
+     */
     public JsonWriter field(String fieldName, int value) {
         name(fieldName);
         value(value);
         return this;
     }
 
+    /**
+      * Writes a true or false field
+      *
+     * @param fieldName the field name
+     * @param value     true or false
+     * @return this writer, for chaining
+     */
     public JsonWriter field(String fieldName, boolean value) {
         name(fieldName);
         value(value);
         return this;
     }
 
+    /**
+     * Writes a string, or null if the text is null
+     *
+     * @param text the value
+     * @return this writer, for chaining
+     */
     public JsonWriter value(String text) {
         separate();
         if (text == null) {
@@ -101,6 +182,13 @@ public class JsonWriter {
         return this;
     }
 
+    /**
+     * Writes a number. Whole numbers are written without a decimal point, and NaN
+     * or infinity is written as 0 because JSON cannot represent them
+     *
+     * @param number the value
+     * @return this writer, for chaining
+     */
     public JsonWriter value(double number) {
         separate();
 
@@ -116,6 +204,12 @@ public class JsonWriter {
         return this;
     }
 
+    /**
+      * Writes a whole number
+      *
+     * @param number the value
+     * @return this writer, for chaining
+     */
     public JsonWriter value(long number) {
         separate();
         out.append(number);
@@ -123,6 +217,12 @@ public class JsonWriter {
         return this;
     }
 
+    /**
+      * Writes true or false
+      *
+     * @param flag the value
+     * @return this writer, for chaining
+     */
     public JsonWriter value(boolean flag) {
         separate();
         out.append(flag);
@@ -145,6 +245,12 @@ public class JsonWriter {
         out.append("  ".repeat(Math.max(0, depth)));
     }
 
+    /**
+     * Escapes quotes, backslashes and control characters
+     *
+     * @param text raw text
+     * @return text that is safe to put between JSON quotes
+     */
     static String escape(String text) {
         StringBuilder escaped = new StringBuilder(text.length() + 8);
 
@@ -171,6 +277,7 @@ public class JsonWriter {
         return escaped.toString();
     }
 
+    /** {@return the JSON written so far} */
     @Override
     public String toString() {
         return out.toString();

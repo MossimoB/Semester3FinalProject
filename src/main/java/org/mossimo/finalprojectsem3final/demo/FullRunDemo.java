@@ -7,10 +7,20 @@ import org.mossimo.finalprojectsem3final.model.Portfolio;
 import org.mossimo.finalprojectsem3final.model.Simulation;
 import org.mossimo.finalprojectsem3final.model.Stock;
 
+/**
+ * Console demo that plays one complete game on each difficulty with a fixed
+ * seed and a simple strategy: split the cash evenly across all six companies
+ * on day one and hold
+ */
 public class FullRunDemo {
 
     private static final long SEED = 84L;
 
+    /**
+     * Plays the three games and prints each result
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
 
         System.out.println();

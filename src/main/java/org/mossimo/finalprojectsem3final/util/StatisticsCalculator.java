@@ -4,6 +4,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * The statistics shown in the game, written as plain static methods over lists
+ * of numbers so they can be tested without any interface
+ *
+ * <p>The single-number methods return 0 for a null or empty list instead of throwing
+ */
 public final class StatisticsCalculator {
 
     private StatisticsCalculator() {
@@ -15,7 +21,7 @@ public final class StatisticsCalculator {
     /**
      * The arithmetic mean: add everything, divide by how many
      *
-     * mean = Σx / n
+     * <p>mean = Σx / n
      */
     public static double mean(List<Double> values) {
         if (values == null || values.isEmpty()) {
@@ -27,7 +33,7 @@ public final class StatisticsCalculator {
     /**
      * The median: the middle value once sorted
      *
-     * With an even count there is no single middle, so the two central values
+     * <p>With an even count there is no single middle, so the two central values
      * are averaged
      */
     public static double median(List<Double> values) {
@@ -53,9 +59,9 @@ public final class StatisticsCalculator {
     /**
      * The population variance: the mean of the squared distances from the mean
      *
-     * variance = Σ(x - mean)² / n
+     * <p>variance = Σ(x - mean)² / n
      *
-     * Distances are squared for two reasons: it makes them all positive, so
+     * <p>Distances are squared for two reasons: it makes them all positive, so
      * values above and below the mean do not cancel out, and it weights a large
      * deviation much more heavily than a small one
      */
@@ -76,11 +82,11 @@ public final class StatisticsCalculator {
     /**
      * The standard deviation: the square root of the variance
      *
-     * stdDev = √variance
+     * <p>stdDev = √variance
      *
-     * The square root undoes the squaring, so the answer comes back in the original units
+     * <p>The square root undoes the squaring, so the answer comes back in the original units
      *
-     * This is the number shown as "Volatility" on the statistics panel
+     * <p>This is the number shown as "Volatility" on the statistics panel
      */
     public static double standardDeviation(List<Double> values) {
         return Math.sqrt(variance(values));
@@ -89,9 +95,9 @@ public final class StatisticsCalculator {
     /**
      * The coefficient of variation: standard deviation as a percentage of the mean
      *
-     * cv = stdDev / mean × 100
+     * <p>cv = stdDev / mean × 100
      *
-     * This is what lets you compare risk between companies at different
+     * <p>This is what lets you compare risk between companies at different
      * prices. QuantumAI at $150 swinging by $15 and FreshBite at $40 swinging by
      * $4 have very different standard deviations but almost the same coefficient
      * of variation, and it is the second number that tells you they are similarly
@@ -108,6 +114,12 @@ public final class StatisticsCalculator {
     /*
             extremes
      */
+    /**
+      * The smallest value in the data
+      *
+     * @param values the data
+     * @return the smallest value
+     */
     public static double min(List<Double> values) {
         if (values == null || values.isEmpty()) {
             return 0;
@@ -115,6 +127,12 @@ public final class StatisticsCalculator {
         return values.stream().mapToDouble(Double::doubleValue).min().orElse(0);
     }
 
+    /**
+      * The largest value in the data
+      *
+     * @param values the data
+     * @return the largest value
+     */
     public static double max(List<Double> values) {
         if (values == null || values.isEmpty()) {
             return 0;
@@ -130,7 +148,7 @@ public final class StatisticsCalculator {
     /**
      * The value below which the given fraction of the data falls
      *
-     * Uses the nearest-rank method rather than interpolating
+     * <p>Uses the nearest-rank method rather than interpolating
      *
      * @param fraction 0.5 for the median, 0.9 for the 90th percentile
      */
@@ -152,7 +170,7 @@ public final class StatisticsCalculator {
     /**
      * Percentage change between two values
      *
-     * percentChange = (newValue - oldValue) / oldValue × 100
+     * <p>percentChange = (newValue - oldValue) / oldValue × 100
      */
     public static double percentChange(double oldValue, double newValue) {
         if (oldValue == 0) {
@@ -190,15 +208,15 @@ public final class StatisticsCalculator {
     /**
      * The largest peak-to-trough fall in the data, as a positive percentage
      *
-     * Known as maximum drawdown
+     * <p>Known as maximum drawdown
      * It answers "what is the worst loss someone could have suffered by buying at the wrong moment and selling at
      * the worst moment afterwards?"
      *
-     * This is a better measure of how frightening an investment is than
+     * <p>This is a better measure of how frightening an investment is than
      * standard deviation, because it only counts downside
      * A stock that only ever rises has a high standard deviation and zero drawdown
      *
-     * The algorithm walks forward once, tracking the highest point seen so
+     * <p>The algorithm walks forward once, tracking the highest point seen so
      * far and the biggest fall from it. One pass, no nested loop
      */
     public static double maxDrawdownPercent(List<Double> values) {

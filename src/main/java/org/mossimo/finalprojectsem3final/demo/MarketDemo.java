@@ -51,6 +51,11 @@ public class MarketDemo {
     /*
             main
      */
+    /**
+     * Runs the demo
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
 
         // Build the market. This is the same call Week 4's Simulation will make.

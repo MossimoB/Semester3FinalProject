@@ -23,7 +23,7 @@ public class MarketTableFactory {
     /**
      * Applied to numeric columns so the HEADER is right aligned too
      *
-     * Setting alignment on the cell only moves the numbers; the header text
+     * <p>Setting alignment on the cell only moves the numbers; the header text
      * stays left and sits visibly out of line above them. A TableColumn's own
      * style reaches the header, which is why this goes on the column rather than
      * inside the cell factory
@@ -120,7 +120,7 @@ public class MarketTableFactory {
     /**
      * A cell that shows a String and clears itself when reused on an empty row
      *
-     * TableView reuses cell objects as you scroll, so a cell that showed a
+     * <p>TableView reuses cell objects as you scroll, so a cell that showed a
      * value for row 3 might be handed empty row 40. Clearing it is not optional
      * because if we skip it, then stale text floats in the blank area below the last row
      */

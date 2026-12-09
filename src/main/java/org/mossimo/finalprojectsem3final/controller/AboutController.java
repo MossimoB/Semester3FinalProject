@@ -12,6 +12,12 @@ import javafx.scene.layout.GridPane;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Controller for the About screen
+ *
+ * <p>Explains every statistic shown in the game in plain words, lists the
+ * keyboard shortcuts and shows the credits. Opened from the main menu or with F1
+ */
 public class AboutController implements SceneManager.ScreenController {
     private static final Map<String, String> STATISTICS = new LinkedHashMap<>();
 
@@ -52,6 +58,11 @@ public class AboutController implements SceneManager.ScreenController {
                 + "Environment.");
     }
 
+    /**
+     * Stores the context so the Back button can navigate
+     *
+     * @param context the shared application state
+     */
     @Override
     public void init(AppContext context) {
         this.context = context;

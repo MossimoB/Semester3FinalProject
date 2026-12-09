@@ -24,6 +24,19 @@ public class HighScore {
     private final long seed;
     private final String playedAt;
 
+    /**
+      * Creates a score from explicit values, used when loading the scores file
+      *
+     * @param difficulty          the difficulty's enum name
+     * @param startingCash        cash at the start
+     * @param finalValue          total value at the end
+     * @param returnPercent       the player's return
+     * @param marketReturnPercent the market index for the same run
+     * @param won                 whether the target was reached
+     * @param tradeCount          how many trades were made
+     * @param seed                the seed, so the run can be replayed
+     * @param playedAt            when the game finished
+     */
     public HighScore(String difficulty, double startingCash, double finalValue,
                      double returnPercent, double marketReturnPercent,
                      boolean won, int tradeCount, long seed, String playedAt) {
@@ -62,10 +75,12 @@ public class HighScore {
         return returnPercent - marketReturnPercent;
     }
 
+    /** {@return true if the player's return was higher than the market's} */
     public boolean beatTheMarket() {
         return getAlpha() > 0;
     }
 
+    /** {@return the difficulty's enum name} */
     public String getDifficulty() {
         return difficulty;
     }
@@ -80,34 +95,42 @@ public class HighScore {
         return difficulty;
     }
 
+    /** {@return cash at the start} */
     public double getStartingCash() {
         return startingCash;
     }
 
+    /** {@return total value at the end} */
     public double getFinalValue() {
         return finalValue;
     }
 
+    /** {@return the player's return, in percent} */
     public double getReturnPercent() {
         return returnPercent;
     }
 
+    /** {@return the market index for the same run, in percent} */
     public double getMarketReturnPercent() {
         return marketReturnPercent;
     }
 
+    /** {@return true if the target was reached} */
     public boolean isWon() {
         return won;
     }
 
+    /** {@return how many trades were made} */
     public int getTradeCount() {
         return tradeCount;
     }
 
+    /** {@return the seed the game was played with} */
     public long getSeed() {
         return seed;
     }
 
+    /** {@return when the game finished, as {@code yyyy-MM-dd HH:mm}} */
     public String getPlayedAt() {
         return playedAt;
     }

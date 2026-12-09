@@ -47,6 +47,11 @@ public class HighScoreController implements SceneManager.ScreenController {
         scoresTable.setPlaceholder(new Label("No games finished yet. Play one to the end."));
     }
 
+    /**
+     * Loads the saved scores and fills the table
+     *
+     * @param context the shared application state
+     */
     @Override
     public void init(AppContext context) {
         this.context = context;

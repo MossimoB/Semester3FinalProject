@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 545" width="1240" height="545" font-family="Consolas, 'Courier New', monospace">
+<title>StockSim package diagram</title>
+<rect width="1240" height="545" fill="#ffffff"/>
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#333"/></marker></defs>
+<rect x="20" y="20" width="250" height="122" rx="4" fill="#fff4e5" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="145.0" y="35" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;package&#187;</text>
+<text x="145.0" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">app</text>
+<line x1="20" y1="57" x2="270" y2="57" stroke="#1f3b66" stroke-width="1"/>
+<text x="28" y="73" font-size="11" fill="#222">Main, Launcher</text>
+<text x="28" y="88" font-size="11" fill="#222">AppContext</text>
+<text x="28" y="103" font-size="11" fill="#222">SceneManager</text>
+<text x="28" y="118" font-size="11" fill="#222">ScreenId</text>
+<text x="28" y="133" font-size="11" fill="#222">KeyboardShortcuts</text>
+<rect x="330" y="20" width="300" height="167" rx="4" fill="#fff4e5" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="480.0" y="35" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;package&#187;</text>
+<text x="480.0" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">controller</text>
+<line x1="330" y1="57" x2="630" y2="57" stroke="#1f3b66" stroke-width="1"/>
+<text x="338" y="73" font-size="11" fill="#222">SplashController</text>
+<text x="338" y="88" font-size="11" fill="#222">MainMenuController</text>
+<text x="338" y="103" font-size="11" fill="#222">DashboardController</text>
+<text x="338" y="118" font-size="11" fill="#222">PortfolioController</text>
+<text x="338" y="133" font-size="11" fill="#222">ResultsController</text>
+<text x="338" y="148" font-size="11" fill="#222">HighScoreController</text>
+<text x="338" y="163" font-size="11" fill="#222">SettingsController</text>
+<text x="338" y="178" font-size="11" fill="#222">AboutController</text>
+<rect x="690" y="20" width="300" height="182" rx="4" fill="#fff4e5" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="840.0" y="35" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;package&#187;</text>
+<text x="840.0" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">ui</text>
+<line x1="690" y1="57" x2="990" y2="57" stroke="#1f3b66" stroke-width="1"/>
+<text x="698" y="73" font-size="11" fill="#222">SimulationClock, ClockSpeed</text>
+<text x="698" y="88" font-size="11" fill="#222">SummaryBar, TradePanel</text>
+<text x="698" y="103" font-size="11" fill="#222">NewsTicker, StatisticsPanel</text>
+<text x="698" y="118" font-size="11" fill="#222">MiniChartPanel, Dialogs</text>
+<text x="698" y="133" font-size="11" fill="#222">MarketTableFactory</text>
+<text x="698" y="148" font-size="11" fill="#222">HoldingRow, TransactionRow</text>
+<text x="698" y="163" font-size="11" fill="#222">cell/ MoneyTableCell, PercentTableCell</text>
+<text x="698" y="178" font-size="11" fill="#222">chart/ PriceChartBuilder,</text>
+<text x="698" y="193" font-size="11" fill="#222">       PortfolioChartBuilder</text>
+<rect x="330" y="330" width="300" height="152" rx="4" fill="#e9f7ec" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="480.0" y="345" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;package&#187;</text>
+<text x="480.0" y="360" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">model</text>
+<line x1="330" y1="367" x2="630" y2="367" stroke="#1f3b66" stroke-width="1"/>
+<text x="338" y="383" font-size="11" fill="#222">Game, GameConfig, Difficulty</text>
+<text x="338" y="398" font-size="11" fill="#222">Simulation, SimulationState</text>
+<text x="338" y="413" font-size="11" fill="#222">Market, Stock</text>
+<text x="338" y="428" font-size="11" fill="#222">Portfolio, Holding</text>
+<text x="338" y="443" font-size="11" fill="#222">Transaction, TradeResult</text>
+<text x="338" y="458" font-size="11" fill="#222">NewsEvent, EventType</text>
+<text x="338" y="473" font-size="11" fill="#222">HighScore, Achievement</text>
+<rect x="690" y="330" width="300" height="122" rx="4" fill="#e9f7ec" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="840.0" y="345" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;package&#187;</text>
+<text x="840.0" y="360" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">util</text>
+<line x1="690" y1="367" x2="990" y2="367" stroke="#1f3b66" stroke-width="1"/>
+<text x="698" y="383" font-size="11" fill="#222">PriceGenerator</text>
+<text x="698" y="398" font-size="11" fill="#222">EventGenerator</text>
+<text x="698" y="413" font-size="11" fill="#222">StatisticsCalculator</text>
+<text x="698" y="428" font-size="11" fill="#222">AchievementChecker</text>
+<text x="698" y="443" font-size="11" fill="#222">Formatters</text>
+<rect x="20" y="330" width="250" height="107" rx="4" fill="#e9f7ec" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="145.0" y="345" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;package&#187;</text>
+<text x="145.0" y="360" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">persistence</text>
+<line x1="20" y1="367" x2="270" y2="367" stroke="#1f3b66" stroke-width="1"/>
+<text x="28" y="383" font-size="11" fill="#222">SaveGameService</text>
+<text x="28" y="398" font-size="11" fill="#222">HighScoreService</text>
+<text x="28" y="413" font-size="11" fill="#222">JsonWriter</text>
+<text x="28" y="428" font-size="11" fill="#222">JsonParser</text>
+<rect x="1050" y="330" width="170" height="107" rx="4" fill="#f1f1f1" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="1135.0" y="345" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;package&#187;</text>
+<text x="1135.0" y="360" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">demo</text>
+<line x1="1050" y1="367" x2="1220" y2="367" stroke="#1f3b66" stroke-width="1"/>
+<text x="1058" y="383" font-size="11" fill="#222">MarketDemo</text>
+<text x="1058" y="398" font-size="11" fill="#222">BalanceCheck</text>
+<text x="1058" y="413" font-size="11" fill="#222">TradingDemo</text>
+<text x="1058" y="428" font-size="11" fill="#222">FullRunDemo</text>
+<rect x="1050" y="20" width="170" height="107" rx="4" fill="#f1f1f1" stroke="#1f3b66" stroke-width="1.4"/>
+<text x="1135.0" y="35" text-anchor="middle" font-size="10" font-style="italic" fill="#555">&#171;package&#187;</text>
+<text x="1135.0" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="#10223f">resources</text>
+<line x1="1050" y1="57" x2="1220" y2="57" stroke="#1f3b66" stroke-width="1"/>
+<text x="1058" y="73" font-size="11" fill="#222">view/ 8 FXML</text>
+<text x="1058" y="88" font-size="11" fill="#222">css/ base,</text>
+<text x="1058" y="103" font-size="11" fill="#222">  components,</text>
+<text x="1058" y="118" font-size="11" fill="#222">  charts</text>
+<rect x="8" y="300" width="1224" height="230" rx="8" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="8,5"/>
+<text x="18" y="318" font-size="11" fill="#2e7d32" font-weight="bold">No javafx imports below this line: plain Java, unit tested without opening a window</text>
+<text x="18" y="292" font-size="11" fill="#b26a00" font-weight="bold">JavaFX layer</text>
+<line x1="270" y1="60" x2="330" y2="60" stroke="#333" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#ah)"/><text x="300.0" y="54" text-anchor="middle" font-size="10" fill="#444">loads</text>
+<line x1="630" y1="60" x2="690" y2="60" stroke="#333" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#ah)"/><text x="660.0" y="54" text-anchor="middle" font-size="10" fill="#444">uses</text>
+<line x1="480.0" y1="187" x2="480.0" y2="330" stroke="#333" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#ah)"/><text x="486.0" y="278.5" font-size="10" fill="#444">reads / trades</text>
+<line x1="350" y1="187" x2="145.0" y2="330" stroke="#333" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#ah)"/><text x="253.5" y="278.5" font-size="10" fill="#444">save / scores</text>
+<line x1="840.0" y1="202" x2="840.0" y2="330" stroke="#333" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#ah)"/><text x="846.0" y="286.0" font-size="10" fill="#444">formats, stats</text>
+<line x1="270" y1="400" x2="330" y2="400" stroke="#333" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#ah)"/><text x="300.0" y="394" text-anchor="middle" font-size="10" fill="#444">rebuilds</text>
+<line x1="690" y1="400" x2="630" y2="400" stroke="#333" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#ah)"/><text x="660.0" y="394" text-anchor="middle" font-size="10" fill="#444">moves</text>
+<line x1="1050" y1="380" x2="990" y2="380" stroke="#333" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#ah)"/>
+<line x1="1050" y1="60" x2="990" y2="60" stroke="#333" stroke-width="1.3" stroke-dasharray="5,4" marker-end="url(#ah)"/>
+</svg>

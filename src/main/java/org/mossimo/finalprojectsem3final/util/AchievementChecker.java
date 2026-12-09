@@ -13,6 +13,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Works out which achievements a finished game earned by looking at the
+ * final portfolio, the trade history and the price history
+ */
 public class AchievementChecker {
 
     private static final int ACTIVE_TRADER_TRADES = 20;
@@ -28,6 +32,12 @@ public class AchievementChecker {
     private AchievementChecker() {
     }
 
+    /**
+      * Checks every achievement against a finished game
+      *
+     * @param game a finished game
+     * @return every achievement earned, in declaration order
+     */
     public static Set<Achievement> check(Game game) {
         Set<Achievement> earned = EnumSet.noneOf(Achievement.class);
 
@@ -97,6 +107,13 @@ public class AchievementChecker {
         return earned;
     }
 
+    /**
+     * Replays the trades in order and tracks how many different companies were
+     * held at once
+     *
+     * @param transactions every trade, oldest first
+     * @return the largest number of companies held at the same time
+     */
     static int peakConcurrentHoldings(List<Transaction> transactions) {
         Map<String, Integer> shares = new HashMap<>();
         int peak = 0;

@@ -8,12 +8,17 @@ import javafx.scene.chart.XYChart;
 
 import java.util.List;
 
+/**
+ * Builds the results-screen chart of the player's account value at each daily
+ * close, with flat lines for the starting balance and the target
+ */
 public class PortfolioChartBuilder {
 
     private final LineChart<Number, Number> chart;
     private final NumberAxis xAxis;
     private final NumberAxis yAxis;
 
+    /** Creates the empty chart and its axes */
     public PortfolioChartBuilder() {
         xAxis = new NumberAxis();
         xAxis.setLabel("Day");
@@ -37,10 +42,16 @@ public class PortfolioChartBuilder {
         chart.setLegendVisible(true);
     }
 
+    /** {@return the chart node, ready to place in a layout} */
     public LineChart<Number, Number> getChart() {
         return chart;
     }
 
+    /**
+     * Replaces the chart's data with the game's daily values
+     *
+     * @param simulation a game with at least one completed day
+     */
     public void show(Simulation simulation) {
         chart.getData().clear();
 

@@ -3,22 +3,22 @@ package org.mossimo.finalprojectsem3final.model;
 /**
  * One completed trade that is kept forever so the player can review their history
  *
- * Created only by {Portfolio#buy} and {Portfolio#sell}, and only
+ * <p>Created only by {Portfolio#buy} and {Portfolio#sell}, and only
  * after the trade has actually succeeded. A rejected trade produces a
  * {TradeResult} with no Transaction inside it
  *
  *
- * DESIGN NOTE: WHY EVERY FIELD IS FINAL
+ * <p>DESIGN NOTE: WHY EVERY FIELD IS FINAL
  * A transaction is a historical fact. Once you bought 20 shares at $104.50 on
  * day 3, that happened, and nothing later should be able to edit it. Making
  * every field final means the compiler enforces that for you
  *
- * This is called an immutable object, and it is the right shape for anything
+ * <p>This is called an immutable object, and it is the right shape for anything
  * that records history: log entries, audit trails, receipts, undo stacks
  */
 public class Transaction {
 
-    /* Which direction the trade went */
+    /** Which direction the trade went */
     public enum Type {
         BUY, SELL
     }
@@ -42,16 +42,16 @@ public class Transaction {
      * For a SELL: how much money was actually made or lost on those shares
      * For a BUY: always 0, because buying does not realise anything yet
      *
-     *      realisedProfit = (sellPrice - averageCostPaid) × shares
+     *      <p>realisedProfit = (sellPrice - averageCostPaid) × shares
      *
-     * This is the difference between realised and unrealised profit
+     * <p>This is the difference between realised and unrealised profit
      *
-     *   Unrealised is what {Holding#getProfitLoss()} reports:
+     *   <p>Unrealised is what {Holding#getProfitLoss()} reports:
      *          paper profit on shares you still own. It changes every tick
      *   Realised is this field:
      *          profit you actually locked in by selling (it never changes again)
      *
-     * Achievements use this to award "sold at a profit five times
+     * <p>Achievements use this to award "sold at a profit five times
      * in a row", which is impossible to check from unrealised numbers
      */
     private final double realisedProfit;
@@ -59,7 +59,7 @@ public class Transaction {
     /**
      * Records a completed trade
      *
-     * Prefer the two factory methods {#buy} and {#sell} below
+     * <p>Prefer the two factory methods {#buy} and {#sell} below
      * They read better at the call site and make it impossible to pass a
      * realised profit on a purchase by mistake
      *
@@ -114,9 +114,9 @@ public class Transaction {
     /**
      * The total money that changed hands
      *
-     * total = shares × pricePerShare
+     * <p>total = shares × pricePerShare
      *
-     * On a BUY this left the player's cash
+     * <p>On a BUY this left the player's cash
      * On a SELL it came back in
      */
     public double getTotal() {
@@ -136,7 +136,7 @@ public class Transaction {
     /**
      * A sortable timestamp. Day 3 at 14:00 becomes 314
      *
-     * orderKey = day × 100 + hour
+     * <p>orderKey = day × 100 + hour
      */
     public int getOrderKey() {
         return simulationDay * 100 + simulationHour;
@@ -145,34 +145,42 @@ public class Transaction {
     /*
             getters - no setters because this object never changes
      */
+    /** {@return BUY or SELL} */
     public Type getType() {
         return type;
     }
 
+    /** {@return the company's ticker} */
     public String getSymbol() {
         return symbol;
     }
 
+    /** {@return the full company name} */
     public String getCompanyName() {
         return companyName;
     }
 
+    /** {@return shares traded, always positive} */
     public int getShares() {
         return shares;
     }
 
+    /** {@return the price per share in dollars} */
     public double getPricePerShare() {
         return pricePerShare;
     }
 
+    /** {@return the day the trade happened} */
     public int getSimulationDay() {
         return simulationDay;
     }
 
+    /** {@return the hour the trade happened} */
     public int getSimulationHour() {
         return simulationHour;
     }
 
+    /** {@return profit locked in by a sale, 0 for a purchase} */
     public double getRealisedProfit() {
         return realisedProfit;
     }

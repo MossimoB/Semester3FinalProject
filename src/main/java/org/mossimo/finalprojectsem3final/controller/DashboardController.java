@@ -31,6 +31,15 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.StackPane;
 
+/**
+ * Controller for the main trading screen
+ *
+ * <p>Connects the game to everything the player sees: the clock and speed
+ * buttons, the summary bar, the market table, the six mini charts, the large
+ * price chart and statistics for the selected company, the trade panel and the
+ * news ticker. A {@link SimulationClock} calls {@link #refresh()} after every
+ * simulated hour
+ */
 public class DashboardController implements SceneManager.ScreenController {
     @FXML private Label difficultyLabel;
     @FXML private Label clockLabel;
@@ -94,6 +103,12 @@ public class DashboardController implements SceneManager.ScreenController {
         });
     }
 
+    /**
+     * Fills the screen from the current game, creates the clock and registers the
+     * Space, S and Ctrl+S shortcuts for this screen
+     *
+     * @param context the shared application state, which must hold a game
+     */
     @Override
     public void init(AppContext context) {
         this.context = context;
@@ -124,6 +139,7 @@ public class DashboardController implements SceneManager.ScreenController {
         refresh();
     }
 
+    /** Redraws everything that changes when time passes or a trade is made */
     public void refresh() {
         clockLabel.setText(simulation.getClockLabel());
         stateLabel.setText(simulation.getStateLabel());
@@ -332,10 +348,12 @@ public class DashboardController implements SceneManager.ScreenController {
         refresh();
     }
 
+    /** {@return the company selected in the market table, or null} */
     public Stock getSelectedStock() {
         return marketTable.getSelectionModel().getSelectedItem();
     }
 
+    /** {@return the clock that drives this screen} */
     public SimulationClock getClock() {
         return clock;
     }

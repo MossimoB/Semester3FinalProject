@@ -8,6 +8,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Console tool that plays 3,000 seeded games with no player and reports the
+ * spread of results for each company and for the whole market
+ *
+ * <p>Used to tune the difficulty with evidence instead of guessing from one
+ * lucky run. Uses seeds 0, 1, 2 and so on so the output is the same every time
+ */
 public class BalanceCheck {
     /*
             settings
@@ -23,6 +30,11 @@ public class BalanceCheck {
 
     /*
             main
+     */
+    /**
+     * Runs the games and prints the report
+     *
+     * @param args not used
      */
     public static void main(String[] args) {
 
@@ -126,7 +138,7 @@ public class BalanceCheck {
     /**
      * The value below which the given fraction of results fall
      *
-     * The list must already be sorted. This uses the simple nearest-rank
+     * <p>The list must already be sorted. This uses the simple nearest-rank
      * method rather than interpolating between neighbours
      */
     private static double percentile(List<Double> sortedValues, double fraction) {

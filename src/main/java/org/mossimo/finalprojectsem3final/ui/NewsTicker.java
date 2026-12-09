@@ -11,6 +11,12 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.util.Duration;
 
+/**
+ * The news strip on the dashboard
+ *
+ * <p>A new headline appears at full brightness with a green or red arrow, stays
+ * for six seconds, then fades to a dim state so it does not distract
+ */
 public class NewsTicker extends HBox {
     private static final Duration HOLD = Duration.seconds(6);
 
@@ -23,6 +29,7 @@ public class NewsTicker extends HBox {
 
     private SequentialTransition animation;
 
+    /** Builds the ticker in its idle state */
     public NewsTicker() {
         setSpacing(10);
         setAlignment(Pos.CENTER_LEFT);
@@ -39,6 +46,11 @@ public class NewsTicker extends HBox {
         showIdle();
     }
 
+    /**
+     * Displays a headline and restarts the fade
+     *
+     * @param event the news to show, ignored if null
+     */
     public void show(NewsEvent event) {
         if (event == null) {
             return;
@@ -72,6 +84,7 @@ public class NewsTicker extends HBox {
         animation.play();
     }
 
+    /** Shows the placeholder text used before any news has happened */
     public void showIdle() {
         markerLabel.setText("·");
         markerLabel.getStyleClass().removeAll("news-good", "news-bad");
@@ -83,6 +96,7 @@ public class NewsTicker extends HBox {
         setOpacity(DIM_OPACITY);
     }
 
+    /** Stops the fade animation, called when leaving the dashboard */
     public void stop() {
         if (animation != null) {
             animation.stop();

@@ -23,6 +23,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+/**
+ * A three-column grid of small price charts, one for every company
+ *
+ * <p>Each chart is drawn on a {@code Canvas}, coloured green, red or grey by the
+ * company's change since the start, and shows the latest price. Clicking a
+ * chart selects that company, and the selected company's chart is outlined
+ */
 public class MiniChartPanel extends GridPane{
     private static final int COLUMNS = 3;
 
@@ -37,6 +44,7 @@ public class MiniChartPanel extends GridPane{
 
     private Consumer<Stock> onSelect = stock -> { };
 
+    /** Creates an empty grid with three equal columns. Call {@link #build} to add charts */
     public MiniChartPanel() {
         setHgap(8);
         setVgap(8);
@@ -51,6 +59,11 @@ public class MiniChartPanel extends GridPane{
         }
     }
 
+    /**
+     * Creates one chart cell per company, filling rows left to right
+     *
+     * @param stocks the companies to chart, in display order
+     */
     public void build(List<Stock> stocks) {
         getChildren().clear();
 
@@ -77,10 +90,20 @@ public class MiniChartPanel extends GridPane{
         }
     }
 
+    /**
+     * Sets what happens when a chart is clicked
+     *
+     * @param onSelect called with the company when its chart is clicked, or null for nothing
+     */
     public void setOnSelect(Consumer<Stock> onSelect) {
         this.onSelect = (onSelect == null) ? stock -> { } : onSelect;
     }
 
+    /**
+     * Redraws every chart with the latest prices
+     *
+     * @param selected the company to outline, or null for none
+     */
     public void update(Stock selected) {
         for (ChartCell cell : cells) {
             cell.redraw(selected != null

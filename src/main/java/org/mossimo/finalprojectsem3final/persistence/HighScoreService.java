@@ -19,10 +19,16 @@ public class HighScoreService {
 
     private final Path scoresFile;
 
+    /** Uses the default file in the {@code .stocksim} folder */
     public HighScoreService() {
         this(SaveGameService.defaultSaveDirectory().resolve("highscores.json"));
     }
 
+    /**
+     * Uses a specific scores file
+     *
+     * @param scoresFile where to read and write, used by tests
+     */
     public HighScoreService(Path scoresFile) {
         this.scoresFile = scoresFile;
     }
@@ -139,6 +145,7 @@ public class HighScoreService {
         }
     }
 
+    /** {@return the file this service reads and writes} */
     public Path getScoresFile() {
         return scoresFile;
     }
