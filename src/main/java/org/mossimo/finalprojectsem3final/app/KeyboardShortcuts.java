@@ -8,6 +8,13 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Application-wide keyboard shortcuts
+ *
+ * Navigation keys are handled here directly. Keys whose meaning depends on the
+ * current screen (play, speed, save) are looked up in a table that each screen
+ * fills in with {@link #register} when it opens
+ */
 public final class KeyboardShortcuts {
     private static final Map<String, String> HELP = new LinkedHashMap<>();
 
@@ -25,6 +32,15 @@ public final class KeyboardShortcuts {
     private KeyboardShortcuts() {
     }
 
+    /**
+     * Attaches the shortcut handler to the scene
+     *
+     * Keys are ignored while a text field has focus so typing a quantity never
+     * triggers a shortcut
+     *
+     * @param scene   the single scene the whole application uses
+     * @param context shared state, used to reach the scene manager and the game
+     */
     public static void install(Scene scene, AppContext context) {
         Map<KeyCode, Runnable> actions = new HashMap<>();
 
@@ -90,17 +106,26 @@ public final class KeyboardShortcuts {
         manager.show(screen);
     }
 
+    /** Actions that only make sense on some screens */
     public enum ScreenAction {
+        /** Space, S and Ctrl+S */
         PLAY_PAUSE, SPEED, SAVE
     }
 
     private static final Map<ScreenAction, Runnable> SCREEN_ACTIONS =
             new HashMap<>();
 
+    /**
+     * Lets the current screen say what a screen action does
+     *
+     * @param action  which key action to bind
+     * @param handler code to run when the key is pressed
+     */
     public static void register(ScreenAction action, Runnable handler) {
         SCREEN_ACTIONS.put(action, handler);
     }
 
+    /** Removes every screen action, called when a screen is replaced */
     public static void clearAll() {
         SCREEN_ACTIONS.clear();
     }
@@ -112,6 +137,7 @@ public final class KeyboardShortcuts {
         }
     }
 
+    /** @return key name to description pairs, in display order, for the About screen */
     public static Map<String, String> getHelp() {
         return new LinkedHashMap<>(HELP);
     }

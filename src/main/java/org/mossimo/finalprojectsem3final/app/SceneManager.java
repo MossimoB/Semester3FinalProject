@@ -40,6 +40,10 @@ public class SceneManager {
      */
     private ScreenId previousScreen;
 
+    /**
+     * @param stage   the application window
+     * @param context shared state, which is given a reference back to this manager
+     */
     public SceneManager(Stage stage, AppContext context) {
         this.stage = stage;
         this.context = context;
@@ -50,6 +54,13 @@ public class SceneManager {
             navigation
      */
 
+    /**
+     * Loads a screen's FXML, hands the controller the shared context and puts the
+     * screen in the window. The first call also creates the scene and attaches the
+     * stylesheets
+     *
+     * @param screen the screen to show
+     */
     public void show(ScreenId screen) {
         try {
             Parent root = load(screen);
@@ -126,14 +137,17 @@ public class SceneManager {
             access
      */
 
+    /** @return the application window */
     public Stage getStage() {
         return stage;
     }
 
+    /** @return the single scene the whole application uses */
     public Scene getScene() {
         return scene;
     }
 
+    /** @return the screen on display */
     public ScreenId getCurrentScreen() {
         return currentScreen;
     }
