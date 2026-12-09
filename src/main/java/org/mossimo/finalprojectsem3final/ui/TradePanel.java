@@ -1,5 +1,6 @@
 package org.mossimo.finalprojectsem3final.ui;
 
+import org.mossimo.finalprojectsem3final.model.PendingOrder;
 import org.mossimo.finalprojectsem3final.model.Portfolio;
 import org.mossimo.finalprojectsem3final.model.Stock;
 import org.mossimo.finalprojectsem3final.model.TradeResult;
@@ -9,12 +10,17 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.SpinnerValueFactory;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
 /**
@@ -32,6 +38,16 @@ public class TradePanel extends VBox {
     private final Button maxButton = new Button("Max");
     private final Button buyButton = new Button("BUY");
     private final Button sellButton = new Button("SELL");
+
+    private final TextField triggerPriceField = new TextField();
+    private final Button stopLossButton = new Button("Stop-loss");
+    private final Button limitBuyButton = new Button("Limit buy");
+    private final ListView<PendingOrder> orderList = new ListView<>();
+    private final Button cancelOrderButton = new Button("Cancel");
+
+    private BiConsumer<Double, Integer> onStopLoss = (price, quantity) -> { };
+    private BiConsumer<Double, Integer> onLimitBuy = (price, quantity) -> { };
+    private Consumer<PendingOrder> onCancelOrder = order -> { };
 
     /** Called with the quantity when Buy is pressed
      * Set by the dashboard
@@ -76,7 +92,25 @@ public class TradePanel extends VBox {
         controls.setAlignment(Pos.CENTER_LEFT);
         controls.setPadding(new Insets(4, 0, 0, 0));
 
-        getChildren().addAll(ownedLabel, controls, messageLabel);
+        triggerPriceField.setPromptText("Trigger price");
+        triggerPriceField.setPrefWidth(110);
+        stopLossButton.getStyleClass().add("button-ghost");
+        limitBuyButton.getStyleClass().add("button-ghost");
+        cancelOrderButton.getStyleClass().add("button-ghost");
+        cancelOrderButton.setDisable(true);
+
+        FlowPane orderControls = new FlowPane(10, 8,
+                triggerPriceField, stopLossButton, limitBuyButton);
+        orderControls.setAlignment(Pos.CENTER_LEFT);
+
+        orderList.setPrefHeight(80);
+        orderList.setPlaceholder(new Label("No pending orders"));
+
+        HBox orderRow = new HBox(10, orderList, cancelOrderButton);
+        orderRow.setAlignment(Pos.TOP_LEFT);
+        HBox.setHgrow(orderList, javafx.scene.layout.Priority.ALWAYS);
+
+        getChildren().addAll(ownedLabel, controls, orderControls, orderRow, messageLabel);
 
         wireActions();
     }
@@ -120,6 +154,17 @@ public class TradePanel extends VBox {
         buyButton.setOnAction(event -> onBuy.accept(getQuantity()));
         sellButton.setOnAction(event -> onSell.accept(getQuantity()));
 
+        stopLossButton.setOnAction(event -> submitOrder(true));
+        limitBuyButton.setOnAction(event -> submitOrder(false));
+        cancelOrderButton.setOnAction(event -> {
+            PendingOrder selected = orderList.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                onCancelOrder.accept(selected);
+            }
+        });
+        orderList.getSelectionModel().selectedItemProperty().addListener(
+                (observable, oldOrder, newOrder) -> cancelOrderButton.setDisable(newOrder == null));
+
         // Max fills in the largest affordable quantity. Its value comes from
         // Portfolio.getMaxAffordable, not from a calculation done here.
         maxButton.setOnAction(event -> {
@@ -129,6 +174,32 @@ public class TradePanel extends VBox {
             int affordable = Math.max(1, portfolio.getMaxAffordable(stock));
             quantitySpinner.getValueFactory().setValue(affordable);
         });
+    }
+
+    private void submitOrder(boolean stopLoss) {
+        double price;
+        try {
+            price = Double.parseDouble(triggerPriceField.getText().trim());
+        } catch (NumberFormatException e) {
+            showError("Enter a trigger price like 95.50.");
+            return;
+        }
+        if (price <= 0 || getQuantity() <= 0) {
+            showError("The trigger price and quantity must be above zero.");
+            return;
+        }
+        if (stopLoss) {
+            onStopLoss.accept(price, getQuantity());
+        } else {
+            onLimitBuy.accept(price, getQuantity());
+        }
+        triggerPriceField.clear();
+    }
+
+    private void showError(String message) {
+        messageLabel.setText(message);
+        messageLabel.getStyleClass().removeAll("gain", "loss");
+        messageLabel.getStyleClass().add("loss");
     }
 
     /*
@@ -143,6 +214,8 @@ public class TradePanel extends VBox {
         buyButton.setDisable(!hasStock);
         sellButton.setDisable(!hasStock);
         maxButton.setDisable(!hasStock);
+        stopLossButton.setDisable(!hasStock);
+        limitBuyButton.setDisable(!hasStock);
 
         if (!hasStock) {
             ownedLabel.setText("");
@@ -190,7 +263,29 @@ public class TradePanel extends VBox {
         buyButton.setDisable(!enabled);
         sellButton.setDisable(!enabled);
         maxButton.setDisable(!enabled);
+        stopLossButton.setDisable(!enabled);
+        limitBuyButton.setDisable(!enabled);
+        triggerPriceField.setDisable(!enabled);
         quantitySpinner.setDisable(!enabled);
+    }
+
+    public void setOrders(List<PendingOrder> orders) {
+        if (orderList.getItems().equals(orders)) {
+            return;
+        }
+        orderList.getItems().setAll(orders);
+    }
+
+    public void setOnStopLoss(BiConsumer<Double, Integer> onStopLoss) {
+        this.onStopLoss = (onStopLoss == null) ? (price, quantity) -> { } : onStopLoss;
+    }
+
+    public void setOnLimitBuy(BiConsumer<Double, Integer> onLimitBuy) {
+        this.onLimitBuy = (onLimitBuy == null) ? (price, quantity) -> { } : onLimitBuy;
+    }
+
+    public void setOnCancelOrder(Consumer<PendingOrder> onCancelOrder) {
+        this.onCancelOrder = (onCancelOrder == null) ? order -> { } : onCancelOrder;
     }
 
     /*

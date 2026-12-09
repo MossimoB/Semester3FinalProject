@@ -5,6 +5,7 @@ import org.mossimo.finalprojectsem3final.app.KeyboardShortcuts;
 import org.mossimo.finalprojectsem3final.app.SceneManager;
 import org.mossimo.finalprojectsem3final.app.ScreenId;
 import org.mossimo.finalprojectsem3final.model.Game;
+import org.mossimo.finalprojectsem3final.model.PendingOrder;
 import org.mossimo.finalprojectsem3final.model.Simulation;
 import org.mossimo.finalprojectsem3final.model.Stock;
 import org.mossimo.finalprojectsem3final.model.TradeResult;
@@ -85,6 +86,12 @@ public class DashboardController implements SceneManager.ScreenController {
 
         tradePanel.setOnBuy(this::buy);
         tradePanel.setOnSell(this::sell);
+        tradePanel.setOnStopLoss((price, quantity) -> placeOrder(PendingOrder.Type.STOP_LOSS, price, quantity));
+        tradePanel.setOnLimitBuy((price, quantity) -> placeOrder(PendingOrder.Type.LIMIT_BUY, price, quantity));
+        tradePanel.setOnCancelOrder(order -> {
+            simulation.getOrderBook().cancel(order);
+            refresh();
+        });
     }
 
     @Override
@@ -134,6 +141,8 @@ public class DashboardController implements SceneManager.ScreenController {
         miniCharts.update(marketTable.getSelectionModel().getSelectedItem());
 
         showSelectedStock(marketTable.getSelectionModel().getSelectedItem());
+
+        tradePanel.setOrders(simulation.getOrderBook().getOrders());
     }
 
     private void showSelectedStock(Stock stock) {
@@ -181,6 +190,19 @@ public class DashboardController implements SceneManager.ScreenController {
             case "High" -> "warning";
             default -> "loss";
         };
+    }
+
+    private void placeOrder(PendingOrder.Type type, double price, int quantity) {
+        Stock stock = getSelectedStock();
+        if (stock == null) {
+            return;
+        }
+
+        simulation.getOrderBook().add(new PendingOrder(stock.getSymbol(), type, price, quantity));
+        tradePanel.showResult(TradeResult.success(null,
+                String.format("%s order placed for %d %s at $%,.2f.",
+                        type.getLabel(), quantity, stock.getSymbol(), price)));
+        refresh();
     }
 
     private void buy(int quantity) {
