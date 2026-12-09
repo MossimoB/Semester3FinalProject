@@ -64,6 +64,13 @@
 
                 <Separator/>
 
+                <VBox spacing="6">
+                    <Label text="APPEARANCE" styleClass="section-label"/>
+                    <CheckBox fx:id="lightThemeCheckBox" text="Use the light theme"/>
+                </VBox>
+
+                <Separator/>
+
                 <!-- ===== SAVED DATA ===== -->
                 <VBox spacing="8">
                     <Label text="SAVED DATA" styleClass="section-label"/>

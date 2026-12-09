@@ -28,6 +28,7 @@ public class SettingsController implements SceneManager.ScreenController{
 
     @FXML private ComboBox<ClockSpeed> speedCombo;
     @FXML private CheckBox eventsCheckBox;
+    @FXML private CheckBox lightThemeCheckBox;
 
     @FXML private Label saveStatusLabel;
     @FXML private Label saveLocationLabel;
@@ -58,6 +59,7 @@ public class SettingsController implements SceneManager.ScreenController{
         difficultyCombo.setValue(context.getSelectedDifficulty());
         speedCombo.setValue(ClockSpeed.fromMultiplier(context.getClockSpeed()));
         eventsCheckBox.setSelected(context.isEventsEnabled());
+        lightThemeCheckBox.setSelected(context.isLightTheme());
 
         // Listeners are attached AFTER the initial values are set, so restoring
         // the saved settings does not itself count as the player changing them.
@@ -69,6 +71,11 @@ public class SettingsController implements SceneManager.ScreenController{
 
         eventsCheckBox.selectedProperty().addListener(
                 (observable, oldValue, newValue) -> context.setEventsEnabled(newValue));
+
+        lightThemeCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+            context.setLightTheme(newValue);
+            context.getSceneManager().applyTheme(newValue);
+        });
 
         refreshSavedDataStatus();
     }
