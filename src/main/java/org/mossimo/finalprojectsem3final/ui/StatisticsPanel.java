@@ -28,6 +28,7 @@ public class StatisticsPanel extends GridPane {
     private final Label drawdownValue = new Label("—");
     private final Label rangeValue = new Label("—");
 
+    /** Builds the panel with placeholder values */
     public StatisticsPanel() {
         setHgap(18);
         setVgap(8);

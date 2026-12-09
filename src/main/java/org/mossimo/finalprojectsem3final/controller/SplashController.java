@@ -32,6 +32,14 @@ import javafx.util.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Controller for the loading screen shown at start-up
+ *
+ * Draws a generated market line across the background while a short list of
+ * warm-up steps runs (building the model, generating prices, loading company
+ * data, preparing charts), then fades into the main menu. The warm-up makes
+ * the first real screen open without a pause
+ */
 public class SplashController implements SceneManager.ScreenController {
     private static final Duration LINE_DURATION = Duration.seconds(3.4);
 
@@ -80,6 +88,12 @@ public class SplashController implements SceneManager.ScreenController {
         statusLabel.setText("");
     }
 
+    /**
+     * Generates the background line and starts the sequence once the window is
+     * showing
+     *
+     * @param context the shared application state
+     */
     @Override
     public void init(AppContext context) {
         this.context = context;

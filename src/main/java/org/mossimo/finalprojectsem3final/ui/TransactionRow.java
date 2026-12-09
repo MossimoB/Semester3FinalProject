@@ -23,6 +23,7 @@ public class TransactionRow {
     /** Sorts newest first */
     private final int orderKey;
 
+    /** @param transaction the trade to format */
     public TransactionRow(Transaction transaction) {
         this.when = String.format("Day %d  %02d:00",
                 transaction.getSimulationDay(), transaction.getSimulationHour());
@@ -45,46 +46,57 @@ public class TransactionRow {
                 : Formatters.signedMoney(transaction.getRealisedProfit());
     }
 
+    /** @return the day and hour, for example Day 3 11:00 */
     public String getWhen() {
         return when;
     }
 
+    /** @return BUY or SELL */
     public String getType() {
         return type;
     }
 
+    /** @return the company's ticker */
     public String getSymbol() {
         return symbol;
     }
 
+    /** @return the full company name */
     public String getCompanyName() {
         return companyName;
     }
 
+    /** @return the share count as text */
     public String getShares() {
         return shares;
     }
 
+    /** @return the price per share as money */
     public String getPricePerShare() {
         return pricePerShare;
     }
 
+    /** @return the trade's total value as money */
     public String getTotal() {
         return total;
     }
 
+    /** @return realised profit as signed money, or a dash for a purchase */
     public String getRealised() {
         return realised;
     }
 
+    /** @return true for a purchase */
     public boolean isBuy() {
         return buy;
     }
 
+    /** @return realised profit as a number, for colouring */
     public double getRealisedProfit() {
         return realisedProfit;
     }
 
+    /** @return a number that sorts trades in time order */
     public int getOrderKey() {
         return orderKey;
     }

@@ -23,6 +23,7 @@ public class MoneyTableCell<S> extends TableCell<S, Double> {
      */
     private final boolean coloured;
 
+    /** @param coloured true to colour the amount green or red by sign */
     public MoneyTableCell(boolean coloured) {
         this.coloured = coloured;
 

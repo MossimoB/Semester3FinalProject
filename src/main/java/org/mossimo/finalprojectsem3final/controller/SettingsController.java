@@ -51,6 +51,11 @@ public class SettingsController implements SceneManager.ScreenController{
                 (observable, oldValue, newValue) -> showDifficultyDetails(newValue));
     }
 
+    /**
+     * Shows the current preferences and the saved-data status
+     *
+     * @param context the shared application state
+     */
     @Override
     public void init(AppContext context) {
         this.context = context;

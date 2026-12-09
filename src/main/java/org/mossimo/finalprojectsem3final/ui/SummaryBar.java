@@ -10,6 +10,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
+/**
+ * The row of five money boxes at the top of the dashboard: cash, portfolio,
+ * total value, profit or loss, and target
+ */
 public class SummaryBar extends HBox {
 
     private final Label cashValue = new Label("-");
@@ -18,6 +22,7 @@ public class SummaryBar extends HBox {
     private final Label profitValue = new Label("-");
     private final Label targetValue = new Label("-");
 
+    /** Builds the five boxes with placeholder text */
     public SummaryBar() {
         setSpacing(10);
         setPadding(new Insets(0, 0, 12, 0));
@@ -43,6 +48,12 @@ public class SummaryBar extends HBox {
         return box;
     }
 
+    /**
+     * Refreshes every box. Profit turns green or red by sign, and total value turns
+     * green once the target is reached
+     *
+     * @param simulation the game to read the numbers from
+     */
     public void update(Simulation simulation) {
         Portfolio portfolio = simulation.getPortfolio();
 

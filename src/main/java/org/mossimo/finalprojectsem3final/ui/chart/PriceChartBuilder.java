@@ -29,6 +29,7 @@ public class PriceChartBuilder {
     /** The company currently drawn so we know when the selection changed */
     private String currentSymbol;
 
+    /** Creates the empty chart and its axes */
     public PriceChartBuilder() {
 
         xAxis = new NumberAxis();

@@ -75,6 +75,11 @@ public class PortfolioController implements SceneManager.ScreenController {
         historyTable.setPlaceholder(new Label("You have not made any trades yet."));
     }
 
+    /**
+     * Fills the holdings and trade history tables from the current game
+     *
+     * @param context the shared application state, which must hold a game
+     */
     @Override
     public void init(AppContext context) {
         this.context = context;

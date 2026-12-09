@@ -181,6 +181,7 @@ public class TradePanel extends VBox {
         messageLabel.getStyleClass().add(result.isSuccessful() ? "gain" : "loss");
     }
 
+    /** Hides the last trade message */
     public void clearMessage() {
         messageLabel.setText("");
     }
@@ -202,10 +203,12 @@ public class TradePanel extends VBox {
         return value == null ? 0 : value;
     }
 
+    /** @param onBuy called with the quantity when Buy is pressed */
     public void setOnBuy(IntConsumer onBuy) {
         this.onBuy = (onBuy == null) ? quantity -> { } : onBuy;
     }
 
+    /** @param onSell called with the quantity when Sell is pressed */
     public void setOnSell(IntConsumer onSell) {
         this.onSell = (onSell == null) ? quantity -> { } : onSell;
     }

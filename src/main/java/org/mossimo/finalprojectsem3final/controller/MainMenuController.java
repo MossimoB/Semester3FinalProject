@@ -17,6 +17,13 @@ import javafx.scene.control.Label;
 
 import java.util.Arrays;
 
+/**
+ * Controller for the main menu
+ *
+ * Lets the player choose a difficulty and shows what it means, then starts a
+ * new game, loads the saved one, or opens the high scores, settings or About
+ * screen
+ */
 public class MainMenuController implements SceneManager.ScreenController {
 
     /*

@@ -26,6 +26,14 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Controller for the end-of-game screen
+ *
+ * Shows the verdict, the final numbers, how the player did against the market
+ * index, the best and worst trades, a chart of the account value by day and
+ * the achievements earned. It also records the high score and deletes the save
+ * file, since a finished game cannot be resumed
+ */
 public class ResultsController implements SceneManager.ScreenController {
     @FXML private Label verdictLabel;
     @FXML private Label verdictSubtitle;
@@ -45,6 +53,11 @@ public class ResultsController implements SceneManager.ScreenController {
 
     private final PortfolioChartBuilder portfolioChart = new PortfolioChartBuilder();
 
+    /**
+     * Builds every section of the results from the finished game
+     *
+     * @param context the shared application state, which must hold a finished game
+     */
     @Override
     public void init(AppContext context) {
         this.context = context;
