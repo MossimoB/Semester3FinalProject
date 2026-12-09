@@ -123,6 +123,23 @@ Nothing happens to your account on a refused trade.
 Because a bad purchase can be undone by selling, but a panicked sale locks the
 loss in permanently. It is the one action you cannot take back.
 
+### Stop-loss and limit buy orders
+
+Type a trigger price, then press **Stop-loss** or **Limit buy**. The quantity
+comes from the quantity box. Both orders are checked at every tick and fill
+when the price is at or below the trigger.
+
+- **Stop-loss** sells your shares. Use a trigger just under the current price
+  to cap a loss.
+- **Limit buy** buys shares. Use a trigger under the current price to wait for
+  a dip.
+
+Pending orders sit in the small list under the buttons. Select one and press
+**Cancel** to remove it. Every order is tried once and then removed, whether it
+filled or was refused (for example, not enough cash).
+
+**Pending orders are not saved.** Loading a game starts with an empty order book.
+
 ---
 
 ## News
