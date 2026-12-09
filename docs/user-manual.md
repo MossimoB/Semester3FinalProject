@@ -214,6 +214,11 @@ Making money is not the same as playing well. In a market that rose 28%, a 24%
 return means you picked badly. **Beating the market is the real measure**, and
 the high score table is sorted by it rather than by raw return.
 
+### With hindsight
+
+The **WITH HINDSIGHT** panel lists what each company returned if you had bought
+it on day one and held to the end. The best one is in bold.
+
 You also get achievements, including unflattering ones. **Paper Hands** means
 you sold at a loss and it recovered above your selling price — the most useful
 feedback the game gives, because it names the specific mistake.
