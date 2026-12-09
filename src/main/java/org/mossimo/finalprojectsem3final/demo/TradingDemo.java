@@ -26,6 +26,11 @@ public class TradingDemo {
     private static final double TAKE_PROFIT_PERCENT = 15.0;
     private static final double STOP_LOSS_PERCENT = -10.0;
 
+    /**
+     * Runs the demo
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
 
         PriceGenerator generator = new PriceGenerator(SEED);
