@@ -8,6 +8,7 @@ import org.mossimo.finalprojectsem3final.persistence.HighScoreService;
 import org.mossimo.finalprojectsem3final.ui.Dialogs;
 import org.mossimo.finalprojectsem3final.ui.cell.MoneyTableCell;
 import org.mossimo.finalprojectsem3final.ui.cell.PercentTableCell;
+import org.mossimo.finalprojectsem3final.util.DailySeed;
 
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -15,6 +16,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -31,6 +33,7 @@ public class HighScoreController implements SceneManager.ScreenController {
 
     @FXML private Label subtitleLabel;
     @FXML private Button clearButton;
+    @FXML private CheckBox todayOnlyCheckBox;
     @FXML private TableView<HighScore> scoresTable;
 
     private AppContext context;
@@ -51,14 +54,19 @@ public class HighScoreController implements SceneManager.ScreenController {
     }
 
     private void reload() {
-        List<HighScore> scores = service.load();
+        List<HighScore> all = service.load();
+        List<HighScore> scores = all;
+        if (todayOnlyCheckBox.isSelected()) {
+            long today = DailySeed.today();
+            scores = scores.stream().filter(score -> score.getSeed() == today).toList();
+        }
         rows.setAll(scores);
 
         subtitleLabel.setText(scores.isEmpty()
                 ? ""
                 : scores.size() + (scores.size() == 1 ? " run" : " runs"));
 
-        clearButton.setDisable(scores.isEmpty());
+        clearButton.setDisable(all.isEmpty());
     }
 
     //COLUMNS
@@ -170,6 +178,11 @@ public class HighScoreController implements SceneManager.ScreenController {
     }
 
     //ACTIONS
+
+    @FXML
+    private void onTodayOnly() {
+        reload();
+    }
 
     /**
      * Wipes the table.

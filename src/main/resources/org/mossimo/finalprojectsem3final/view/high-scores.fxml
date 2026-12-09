@@ -1,5 +1,6 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -19,6 +20,9 @@
                 <Label fx:id="subtitleLabel" text="" styleClass="app-state"/>
 
                 <Region HBox.hgrow="ALWAYS"/>
+
+                <CheckBox fx:id="todayOnlyCheckBox" text="Today only"
+                          onAction="#onTodayOnly"/>
 
                 <Button fx:id="clearButton" text="Clear table" onAction="#onClear"
                         styleClass="button-ghost"/>
