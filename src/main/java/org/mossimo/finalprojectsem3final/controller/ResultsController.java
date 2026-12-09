@@ -15,6 +15,7 @@ import org.mossimo.finalprojectsem3final.persistence.SaveGameService;
 import org.mossimo.finalprojectsem3final.ui.chart.PortfolioChartBuilder;
 import org.mossimo.finalprojectsem3final.util.AchievementChecker;
 import org.mossimo.finalprojectsem3final.util.Formatters;
+import org.mossimo.finalprojectsem3final.util.HindsightCalculator;
 import org.mossimo.finalprojectsem3final.util.StatisticsCalculator;
 
 import javafx.fxml.FXML;
@@ -24,6 +25,7 @@ import javafx.scene.layout.VBox;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class ResultsController implements SceneManager.ScreenController {
@@ -32,6 +34,7 @@ public class ResultsController implements SceneManager.ScreenController {
     @FXML private GridPane resultsGrid;
     @FXML private Label marketComparisonLabel;
     @FXML private VBox highlightsBox;
+    @FXML private VBox hindsightBox;
     @FXML private Label seedLabel;
 
     @FXML private javafx.scene.layout.StackPane chartContainer;
@@ -54,6 +57,7 @@ public class ResultsController implements SceneManager.ScreenController {
         buildResultsGrid();
         showMarketComparison();
         buildHighlights();
+        buildHindsight();
 
         seedLabel.setText("Seed " + game.getConfig().getSeed()
                 + "   ·   " + game.getConfig().getDifficulty().getDisplayName());
@@ -251,25 +255,31 @@ public class ResultsController implements SceneManager.ScreenController {
             }
         }
 
-        Stock best = game.getMarket().getBestPerformer().orElse(null);
-        if (best != null) {
-            double perfectValue = game.getPortfolio().getStartingCash()
-                    * (best.getCurrentPrice() / best.getStartingPrice());
-
-            addHighlight(String.format(
-                    "With hindsight: all-in on %s on day one would have finished at %s (%s).",
-                    best.getCompanyName(),
-                    Formatters.money(perfectValue),
-                    Formatters.percent(best.getTotalPercentChange())),
-                    "muted-text");
-        }
-
         Stock worst = game.getMarket().getWorstPerformer().orElse(null);
         if (worst != null) {
             addHighlight(String.format("Worst company of the run: %s at %s.",
                     worst.getCompanyName(),
                     Formatters.percent(worst.getTotalPercentChange())),
                     "muted-text");
+        }
+    }
+
+    private void buildHindsight() {
+        hindsightBox.getChildren().clear();
+
+        Stock best = HindsightCalculator.bestStock(game.getMarket());
+
+        for (Map.Entry<String, Double> entry
+                : HindsightCalculator.buyAndHoldReturns(game.getMarket()).entrySet()) {
+            Label label = new Label(String.format("%s   %s",
+                    entry.getKey(), Formatters.percent(entry.getValue())));
+            label.getStyleClass().addAll("body-text", "mono",
+                    entry.getValue() >= 0 ? "gain" : "loss");
+            if (best != null && best.getSymbol().equals(entry.getKey())) {
+                label.setStyle("-fx-font-weight: bold;");
+                label.setText(label.getText() + "   best stock");
+            }
+            hindsightBox.getChildren().add(label);
         }
     }
 

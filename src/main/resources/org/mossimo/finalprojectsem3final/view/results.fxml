@@ -50,6 +50,11 @@
 
                 <VBox fx:id="highlightsBox" spacing="6" maxWidth="560"/>
 
+                <Region prefHeight="14"/>
+
+                <Label text="WITH HINDSIGHT" styleClass="section-label"/>
+                <VBox fx:id="hindsightBox" spacing="4" maxWidth="560"/>
+
                 <Region prefHeight="24"/>
 
                 <Label text="ACHIEVEMENTS" styleClass="section-label"/>
