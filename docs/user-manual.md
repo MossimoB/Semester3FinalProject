@@ -243,6 +243,9 @@ Finishing a game deletes the save. A finished run is not resumable.
 Changes apply to your **next** game, not the one in progress. Moving the target
 after you have made decisions against it would not be fair.
 
+The theme is the exception: tick **Use the light theme** and the whole window
+switches straight away. The choice is not remembered after you close the app.
+
 You can also delete your save and clear your high scores here. Both ask first.
 
 ---
