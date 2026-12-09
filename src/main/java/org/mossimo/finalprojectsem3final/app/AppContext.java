@@ -19,6 +19,8 @@ public class AppContext {
 
     private boolean eventsEnabled = true;
 
+    private boolean lightTheme;
+
     /**
      * Navigation set once by Main at startup
      *
@@ -35,6 +37,14 @@ public class AppContext {
     public Game startSeededGame(long seed) {
         currentGame = Game.seeded(selectedDifficulty, seed, eventsEnabled);
         return currentGame;
+    }
+
+    public boolean isLightTheme() {
+        return lightTheme;
+    }
+
+    public void setLightTheme(boolean lightTheme) {
+        this.lightTheme = lightTheme;
     }
 
     public boolean hasGame() {

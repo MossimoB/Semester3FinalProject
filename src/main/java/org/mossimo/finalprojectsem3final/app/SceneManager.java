@@ -21,6 +21,9 @@ public class SceneManager {
             "/org/mossimo/finalprojectsem3final/css/charts.css"
     };
 
+    private static final String LIGHT_STYLESHEET =
+            "/org/mossimo/finalprojectsem3final/css/light.css";
+
     private final Stage stage;
     private final AppContext context;
     private Scene scene;
@@ -119,6 +122,24 @@ public class SceneManager {
             if (url != null) {
                 scene.getStylesheets().add(url.toExternalForm());
             }
+        }
+        applyTheme(context.isLightTheme());
+    }
+
+    public void applyTheme(boolean light) {
+        if (scene == null) {
+            return;
+        }
+
+        URL url = getClass().getResource(LIGHT_STYLESHEET);
+        if (url == null) {
+            return;
+        }
+
+        String lightCss = url.toExternalForm();
+        scene.getStylesheets().remove(lightCss);
+        if (light) {
+            scene.getStylesheets().add(lightCss);
         }
     }
 
